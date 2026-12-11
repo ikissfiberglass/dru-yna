@@ -7,6 +7,7 @@ Po sklonowaniu repozytorium uruchom w katalogu projektu:
 ```sh
 composer install
 php bin/console about
+php bin/console doctrine:migrations:migrate --no-interaction
 php bin/console dbal:run-sql 'SELECT sqlite_version()'
 php -S 127.0.0.1:8000 -t public
 ```
