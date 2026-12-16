@@ -6,21 +6,31 @@
     <title>{% block title %}Wykresix{% endblock %} · Wykresix</title>
     <link rel="stylesheet" href="/css/wykresix.css">
     <link rel="stylesheet" href="/css/auth.css">
-    <script src="/js/auth.js"></script>
+    {% block head_scripts %}<script src="/js/auth.js"></script>{% endblock %}
 </head>
 <body>
 <header>
     <div class="bar wrap">
-        <a class="brand" href="{{ path('app_home') }}">
+        <a class="brand" href="{% block brand_href %}{{ path('app_home') }}{% endblock %}">
             <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#bef860"/><path d="M6 22l7-10 5 11 5-11 5 9" stroke="#142420" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Wykresix
         </a>
-        <div class="lang" role="group" aria-label="{{ 'nav.language'|trans }}">
-            {% for code in ['pl', 'en'] %}
-                <a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" hreflang="{{ code }}"{% if app.request.locale == code %} aria-current="true"{% endif %}>{{ code|upper }}</a>
-            {% endfor %}
+        {% block navigation %}{% endblock %}
+        <div class="header-actions">
+            <div class="lang" role="group" aria-label="{{ 'nav.language'|trans }}">
+                {% for code in ['pl', 'en'] %}
+                    <a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" hreflang="{{ code }}"{% if app.request.locale == code %} aria-current="true"{% endif %}>{{ code|upper }}</a>
+                {% endfor %}
+            </div>
+            <button id="theme" type="button" aria-label="{{ 'theme.toggle'|trans }}"
+                    data-title-dark="{{ 'theme.to_dark'|trans }}" data-title-light="{{ 'theme.to_light'|trans }}"></button>
+            {% if app.user %}
+                <a href="{{ path('app_logout') }}">{{ 'nav.logout'|trans }}</a>
+                <a class="profile-link" href="{{ path('app_profile') }}" aria-label="{{ 'profile.title'|trans }}"
+                   {% if app.current_route == 'app_profile' %}aria-current="page"{% endif %}>
+                    <span class="profile-avatar" aria-hidden="true"></span>
+                </a>
+            {% endif %}
         </div>
-        <button id="theme" type="button" aria-label="{{ 'theme.toggle'|trans }}"
-                data-title-dark="{{ 'theme.to_dark'|trans }}" data-title-light="{{ 'theme.to_light'|trans }}"></button>
     </div>
 </header>
 {% block body %}{% endblock %}

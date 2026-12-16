@@ -1,5 +1,6 @@
 nav:
     language: Language
+    logout: Log out
 theme:
     toggle: Change theme
     to_dark: Switch to dark theme
@@ -34,3 +35,7 @@ auth:
 validation:
     password:
         mismatch: The passwords must match.
+profile:
+    title: Profile
+    save: Save changes
+    saved: Your profile details have been saved.

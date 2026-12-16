@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'profile.title'|trans }}{% endblock %}
+
+{% block body %}
+<main class="wrap auth">
+    <section class="card auth-card">
+        <h1>{{ 'profile.title'|trans }}</h1>
+
+        {% for message in app.flashes('success') %}
+            <p class="alert ok" role="status">{{ message|trans }}</p>
+        {% endfor %}
+
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_errors(form) }}
+            {% for field in [form.username, form.bodyMassKg, form.heightCm, form.profileGoal] %}
+                {{ form_row(field, {row_attr: {class: 'field'}}) }}
+            {% endfor %}
+            <button type="submit" class="primary">{{ 'profile.save'|trans }}</button>
+        {{ form_end(form) }}
+    </section>
+</main>
+{% endblock %}

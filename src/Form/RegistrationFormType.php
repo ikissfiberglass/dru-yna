@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace App\Form;
 
-use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
@@ -23,28 +21,6 @@ final class RegistrationFormType extends AbstractType
             ->add('email', EmailType::class, [
                 'label' => 'auth.field.email',
                 'attr' => ['autocomplete' => 'email'],
-            ])
-            ->add('username', TextType::class, [
-                'label' => 'auth.field.username',
-                'attr' => ['autocomplete' => 'nickname'],
-            ])
-            ->add('bodyMassKg', TextType::class, [
-                'label' => 'auth.field.body_mass',
-                'required' => false,
-                'empty_data' => null,
-                'attr' => ['inputmode' => 'decimal'],
-            ])
-            ->add('heightCm', TextType::class, [
-                'label' => 'auth.field.height',
-                'required' => false,
-                'empty_data' => null,
-                'attr' => ['inputmode' => 'decimal'],
-            ])
-            ->add('profileGoal', TextType::class, [
-                'label' => 'auth.field.profile_goal',
-                'required' => false,
-                'empty_data' => null,
-                'attr' => ['maxlength' => 24],
             ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
@@ -70,11 +46,16 @@ final class RegistrationFormType extends AbstractType
             ]);
     }
 
+    public function getParent(): string
+    {
+        return ProfileFormType::class;
+    }
+
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => User::class,
-            'validation_groups' => ['register'],
+            'validation_groups' => ['register', 'profile'],
+            'csrf_token_id' => 'submit',
         ]);
     }
 }

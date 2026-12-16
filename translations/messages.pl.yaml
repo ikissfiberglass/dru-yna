@@ -1,5 +1,6 @@
 nav:
     language: Język
+    logout: Wyloguj
 theme:
     toggle: Zmień motyw
     to_dark: Włącz ciemny motyw
@@ -34,3 +35,7 @@ auth:
 validation:
     password:
         mismatch: Hasła muszą być takie same.
+profile:
+    title: Profil
+    save: Zapisz zmiany
+    saved: Dane profilu zostały zapisane.
