@@ -9,9 +9,15 @@ validation:
         min: 'The username must be at least {{ limit }} characters long.'
         max: 'The username can be at most {{ limit }} characters long.'
     password:
+        mismatch: Passwords must match.
+        current_invalid: The current password is incorrect.
         blank: Enter a password.
         min: 'The password must be at least {{ limit }} characters long.'
     profile:
         body_mass: Enter a positive body weight with up to 5 digits before the decimal separator and 3 after it.
         height: Enter a positive height with up to 5 digits before the decimal separator and 2 after it.
         goal_max: 'The profile goal can be at most {{ limit }} characters long.'
+    photo:
+        blank: Choose a photo.
+        size: The photo must be 2 MB or smaller.
+        invalid: Choose a valid JPG, PNG or WebP image up to 12 megapixels.

@@ -1,0 +1,130 @@
+.profile-page {
+    max-width: 1040px;
+    padding: clamp(24px, 5vw, 48px) 0;
+}
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.profile-grid,
+.profile-security-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.profile-card {
+    padding: clamp(18px, 3vw, 28px);
+}
+
+.profile-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.profile-card form {
+    margin-top: 16px;
+}
+
+.profile-card form > ul {
+    padding-left: 20px;
+    color: var(--err);
+}
+
+.profile-card .help-text,
+.profile-current-email {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.profile-current-email strong {
+    color: var(--ink);
+}
+
+.profile-measurements {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px 14px;
+}
+
+.profile-measurements .field {
+    margin: 0;
+}
+
+.profile-photo-preview {
+    display: grid;
+    width: 96px;
+    height: 96px;
+    place-items: center;
+    margin-top: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--link);
+}
+
+.profile-photo-preview .profile-avatar:not(.profile-avatar--photo) {
+    transform: scale(2);
+}
+
+.profile-card .primary,
+.profile-secondary {
+    width: auto;
+}
+
+.profile-secondary:hover {
+    background: var(--soft);
+    color: var(--link);
+}
+
+.profile-security-grid {
+    margin-top: 18px;
+}
+
+.profile-security-grid > div + div {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+@media (min-width: 420px) {
+    .profile-measurements {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 740px) {
+    .profile-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(275px, 0.66fr);
+    }
+
+    .profile-security {
+        grid-column: 1 / -1;
+    }
+
+    .profile-security-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .profile-security-grid > div + div {
+        padding-top: 0;
+        padding-left: 28px;
+        border-top: 0;
+        border-left: 1px solid var(--line);
+    }
+}

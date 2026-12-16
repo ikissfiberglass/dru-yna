@@ -39,3 +39,26 @@ profile:
     title: Profile
     save: Save changes
     saved: Your profile details have been saved.
+    back: Back to dashboard
+    details: Profile details
+    security: Account security
+    current_password: Current password
+    photo:
+        title: Profile photo
+        file: Choose a photo
+        help: JPG, PNG or WebP · up to 2 MB
+        save: Save photo
+        saved: Your profile photo has been updated.
+    email:
+        title: Change e-mail address
+        current: 'Current e-mail:'
+        new: New e-mail address
+        save: Change e-mail
+        saved: Your e-mail address has changed. Use it the next time you sign in.
+    password:
+        title: Change password
+        new: New password
+        repeat: Repeat new password
+        help: At least 8 characters.
+        save: Change password
+        saved: Your password has been changed.

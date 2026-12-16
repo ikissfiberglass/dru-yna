@@ -8,14 +8,14 @@ App\Entity\User:
         email:
             - NotBlank:
                 message: 'validation.email.blank'
-                groups: [register]
+                groups: [register, email_change]
             - Email:
                 message: 'validation.email.invalid'
-                groups: [register]
+                groups: [register, email_change]
             - Length:
                 max: 180
                 maxMessage: 'validation.email.max'
-                groups: [register]
+                groups: [register, email_change]
         username:
             - NotBlank:
                 message: 'validation.username.blank'

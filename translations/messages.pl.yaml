@@ -39,3 +39,26 @@ profile:
     title: Profil
     save: Zapisz zmiany
     saved: Dane profilu zostały zapisane.
+    back: Wróć do panelu
+    details: Dane profilu
+    security: Bezpieczeństwo konta
+    current_password: Obecne hasło
+    photo:
+        title: Zdjęcie profilowe
+        file: Wybierz zdjęcie
+        help: JPG, PNG lub WebP · do 2 MB
+        save: Zapisz zdjęcie
+        saved: Zdjęcie profilowe zostało zmienione.
+    email:
+        title: Zmień adres e-mail
+        current: 'Obecny e-mail:'
+        new: Nowy adres e-mail
+        save: Zmień e-mail
+        saved: Adres e-mail został zmieniony. Użyj go przy następnym logowaniu.
+    password:
+        title: Zmień hasło
+        new: Nowe hasło
+        repeat: Powtórz nowe hasło
+        help: Co najmniej 8 znaków.
+        save: Zmień hasło
+        saved: Hasło zostało zmienione.
