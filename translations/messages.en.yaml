@@ -8,6 +8,9 @@ auth:
     field:
         email: E-mail
         username: Username
+        body_mass: Body weight (kg)
+        height: Height (cm)
+        profile_goal: Profile goal
         password: Password
         password_repeat: Repeat password
     password:
@@ -22,6 +25,7 @@ auth:
         register_link: Sign up
     register:
         title: Sign up
+        profile_optional: Profile details (optional)
         submit: Create account
         have_account: Already have an account?
         login_link: Log in

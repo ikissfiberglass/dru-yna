@@ -42,6 +42,13 @@
                 {{ form_errors(form.plainPassword.second) }}
             </div>
 
+            <fieldset class="profile-fields">
+                <legend>{{ 'auth.register.profile_optional'|trans }}</legend>
+                {{ form_row(form.bodyMassKg, {row_attr: {class: 'field'}}) }}
+                {{ form_row(form.heightCm, {row_attr: {class: 'field'}}) }}
+                {{ form_row(form.profileGoal, {row_attr: {class: 'field'}}) }}
+            </fieldset>
+
             <button type="submit" class="primary">{{ 'auth.register.submit'|trans }}</button>
             {{ form_rest(form) }}
         {{ form_end(form, {render_rest: false}) }}

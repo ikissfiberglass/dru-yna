@@ -11,3 +11,7 @@ validation:
     password:
         blank: Enter a password.
         min: 'The password must be at least {{ limit }} characters long.'
+    profile:
+        body_mass: Enter a positive body weight with up to 5 digits before the decimal separator and 3 after it.
+        height: Enter a positive height with up to 5 digits before the decimal separator and 2 after it.
+        goal_max: 'The profile goal can be at most {{ limit }} characters long.'

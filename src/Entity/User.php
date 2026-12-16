@@ -25,6 +25,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 60)]
     private ?string $username = null;
 
+    #[ORM\Column(type: 'decimal', precision: 8, scale: 3, nullable: true)]
+    private ?string $bodyMassKg = null;
+
+    #[ORM\Column(type: 'decimal', precision: 7, scale: 2, nullable: true)]
+    private ?string $heightCm = null;
+
+    #[ORM\Column(length: 24, nullable: true)]
+    private ?string $profileGoal = null;
+
     /** @var list<string> */
     #[ORM\Column(type: 'json')]
     private array $roles = [];
@@ -62,6 +71,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->username = $username === null ? null : trim($username);
 
         return $this;
+    }
+
+    public function getBodyMassKg(): ?string
+    {
+        return $this->bodyMassKg;
+    }
+
+    public function setBodyMassKg(?string $bodyMassKg): void
+    {
+        $this->bodyMassKg = $bodyMassKg === null ? null : str_replace(',', '.', $bodyMassKg);
+    }
+
+    public function getHeightCm(): ?string
+    {
+        return $this->heightCm;
+    }
+
+    public function setHeightCm(?string $heightCm): void
+    {
+        $this->heightCm = $heightCm === null ? null : str_replace(',', '.', $heightCm);
+    }
+
+    public function getProfileGoal(): ?string
+    {
+        return $this->profileGoal;
+    }
+
+    public function setProfileGoal(?string $profileGoal): void
+    {
+        $this->profileGoal = $profileGoal;
     }
 
     public function getUserIdentifier(): string

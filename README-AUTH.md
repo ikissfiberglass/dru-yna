@@ -13,9 +13,9 @@ Logowanie przez **e-mail + hasło**, rejestracja (e-mail, nazwa użytkownika, ha
    i zgódź się na **nadpisanie** plików: `.env`, `.env.dev`,
    `config/packages/security.yaml`, `config/packages/translation.yaml`.
    Reszta to nowe pliki.
-3. Utwórz tabelę użytkowników (tak jak na labach):
+3. Uruchom migracje SQLite (także dla istniejącej bazy utworzonej przez schema:update):
 
-       php bin/console doctrine:schema:update --dump-sql --force
+       php bin/console doctrine:migrations:migrate --no-interaction
 
 4. Uruchom: `php -S localhost:8000 -t public` i wejdź na http://localhost:8000
 5. Zacommituj także `composer.json` i `composer.lock`.

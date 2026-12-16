@@ -28,6 +28,24 @@ final class RegistrationFormType extends AbstractType
                 'label' => 'auth.field.username',
                 'attr' => ['autocomplete' => 'nickname'],
             ])
+            ->add('bodyMassKg', TextType::class, [
+                'label' => 'auth.field.body_mass',
+                'required' => false,
+                'empty_data' => null,
+                'attr' => ['inputmode' => 'decimal'],
+            ])
+            ->add('heightCm', TextType::class, [
+                'label' => 'auth.field.height',
+                'required' => false,
+                'empty_data' => null,
+                'attr' => ['inputmode' => 'decimal'],
+            ])
+            ->add('profileGoal', TextType::class, [
+                'label' => 'auth.field.profile_goal',
+                'required' => false,
+                'empty_data' => null,
+                'attr' => ['maxlength' => 24],
+            ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'mapped' => false,
