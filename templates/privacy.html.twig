@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'privacy.title'|trans }}{% endblock %}
+
+{% block body %}
+<main class="wrap privacy-page">
+    <h1>{{ 'privacy.title'|trans }}</h1>
+    <p>{{ 'privacy.intro'|trans }}</p>
+
+    <section class="card" aria-labelledby="privacy-data">
+        <h2 id="privacy-data">{{ 'privacy.data.title'|trans }}</h2>
+        <dl>
+            <dt>{{ 'privacy.data.account_label'|trans }}</dt>
+            <dd>{{ 'privacy.data.account'|trans }}</dd>
+            <dt>{{ 'privacy.data.profile_label'|trans }}</dt>
+            <dd>{{ 'privacy.data.profile'|trans }}</dd>
+            <dt>{{ 'privacy.data.measurements_label'|trans }}</dt>
+            <dd>{{ 'privacy.data.measurements'|trans }}</dd>
+        </dl>
+    </section>
+
+    <section class="card" aria-labelledby="privacy-contact">
+        <h2 id="privacy-contact">{{ 'privacy.contact.title'|trans }}</h2>
+        {% if controller_name and contact_email %}
+            <p>{{ controller_name }} · <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+        {% else %}
+            <p>{{ 'privacy.contact.demo'|trans }}</p>
+        {% endif %}
+        <p>{{ 'privacy.contact.rights'|trans }}</p>
+        <p><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/pol">{{ 'privacy.contact.gdpr'|trans }}</a></p>
+    </section>
+
+    <section class="card" aria-labelledby="cookies">
+        <h2 id="cookies">{{ 'privacy.cookies.title'|trans }}</h2>
+        <dl>
+            <dt><code>PHPSESSID</code> · {{ 'privacy.cookies.session_label'|trans }}</dt>
+            <dd>{{ 'privacy.cookies.session'|trans }}</dd>
+            <dt><code>wykresix_locale</code> · {{ 'privacy.cookies.language_label'|trans }}</dt>
+            <dd>{{ 'privacy.cookies.language'|trans }}</dd>
+            <dt><code>wykresix.theme</code> · {{ 'privacy.cookies.theme_label'|trans }}</dt>
+            <dd>{{ 'privacy.cookies.theme'|trans }}</dd>
+        </dl>
+        <p>{{ 'privacy.cookies.scope'|trans }}</p>
+        <p>{{ 'privacy.cookies.controls'|trans }}</p>
+    </section>
+</main>
+{% endblock %}

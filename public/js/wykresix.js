@@ -1,10 +1,22 @@
 function startUI(){
  const $=s=>document.querySelector(s)
  const all=s=>document.querySelectorAll(s)
- const variables=[
-  {name:'Masa ciała',unit:'kg',goal:72,color:'#51bc88',values:[77,76.4,76.6,75.8,75.3,75.6,75,74.8,74.1,74.3,73.8,73.5]},
-  {name:'Obwód talii',unit:'cm',goal:80,color:'#a28af2',values:[89,88,87,86,86.5,85,84.5,84]},
-  {name:'Bieg',unit:'km',goal:10,color:'#ef9956',values:[3,4,3.8,5.2,6,5.6,6.8,7.5]}
+ const english = document.documentElement.lang === 'en'
+ const label = (pl, en) => english ? en : pl
+ const categories = {
+  body: label('Ciało', 'Body'),
+  activity: label('Aktywność', 'Activity'),
+  habits: label('Codzienne nawyki', 'Daily habits')
+ }
+ const variables = [
+  {category:'body',name:label('Masa ciała','Body weight'),unit:'kg',goal:72,color:'#51bc88',values:[77,76.4,76.6,75.8,75.3,75.6,75,74.8,74.1,74.3,73.8,73.5]},
+  {category:'body',name:label('Obwód talii','Waist circumference'),unit:'cm',goal:80,color:'#a28af2',values:[89,88,87,86,86.5,85,84.5,84]},
+  {category:'activity',name:label('Bieg','Running'),unit:'km',goal:10,color:'#ef9956',values:[3,4,3.8,5.2,6,6.8,7.5]},
+  {category:'activity',name:label('Spacer','Walking'),unit:'km'},
+  {category:'activity',name:label('Jazda na rowerze','Cycling'),unit:'km'},
+  {category:'activity',name:label('Czas treningu','Workout duration'),unit:'min'},
+  {category:'habits',name:label('Sen','Sleep'),unit:'h'},
+  {category:'habits',name:label('Wypita woda','Water intake'),unit:'l'}
  ]
  const day=offset=>{
   const d=new Date()
@@ -12,18 +24,29 @@ function startUI(){
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
  }
  const date=s=>s.split('-').reverse().join('.')
- const num=n=>n.toLocaleString('pl-PL',{maximumFractionDigits:2})
+ const num=n=>n.toLocaleString(label('pl-PL','en-GB'),{maximumFractionDigits:2})
  const rows=[]
  variables.forEach((v,i)=>{
-  v.values.forEach((value,k)=>rows.push({i,value,date:day((v.values.length-1-k)*2+i)}))
-  for(const id of ['#metric','#type']) $(id).add(new Option(v.name,i))
+  v.values?.forEach((value,k)=>rows.push({i,value,date:day((v.values.length-1-k)*2+i)}))
  })
+ const category = $('#category')
+ const type = $('#type')
+ const metric = $('#metric')
+ for (const [key, name] of Object.entries(categories)) {
+  category.add(new Option(name, key))
+  const group = document.createElement('optgroup')
+  group.label = name
+  variables.forEach((variable, index)=>{
+   if (variable.category === key) group.append(new Option(variable.name, index))
+  })
+  metric.append(group)
+ }
  $('#today').textContent=new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})
  const items=i=>rows.filter(r=>r.i===i)
  let page='panel'
  function chart(){
   const i=Number($('#metric').value), v=variables[i], data=items(i).reverse()
-  if(!data.length){$('#chart').textContent='Brak pomiarów';return}
+  if(!data.length){$('#chart').textContent=label('Brak pomiarów','No measurements yet');return}
   const numbers=data.map(r=>r.value)
   const low=Math.min(...numbers), high=Math.max(...numbers)
   const points=numbers.map((n,k)=>[2+596*k/Math.max(1,data.length-1),high===low?85:150-130*(n-low)/(high-low)])
@@ -42,10 +65,20 @@ function startUI(){
   $('#metrics').innerHTML=''
   $('#targets').innerHTML=''
   variables.forEach((v,i)=>{
-   const data=items(i), now=data[0].value, start=v.values[0]
-   const diff=now-data[1].value
-   const percent=Math.round(100*Math.min(1,Math.max(0,(now-start)/(v.goal-start))))
-   $('#metrics').innerHTML+=`<a class="tile" href="#wykresy" data-index="${i}">${v.name} ↗<b>${num(now)} ${v.unit}</b><span>${diff>0?'+':''}${num(diff)} ${v.unit} od poprzedniego wpisu</span></a>`
+   const [latest, previous] = items(i)
+   if (!latest) return
+
+   const now = latest.value
+   let summary = label('Pierwszy pomiar','First measurement')
+   if (previous) {
+    const diff = now - previous.value
+    summary = (diff > 0 ? '+' : '') + num(diff) + ' ' + v.unit + ' ' + label('od poprzedniego wpisu','since the last entry')
+   }
+   $('#metrics').innerHTML+=`<a class="tile" href="#wykresy" data-index="${i}">${v.name} ↗<b>${num(now)} ${v.unit}</b><span>${summary}</span></a>`
+
+   if (v.goal === undefined) return
+   const start = v.values[0]
+   const percent = Math.round(100 * Math.min(1, Math.max(0, (now - start) / (v.goal - start))))
    $('#targets').innerHTML+=`<div><div class="row"><strong>${v.name}</strong><b>${percent}%</b></div>
    <progress style="--tone:${v.color}" aria-label="${v.name}" max="100" value="${percent}"></progress>
    <small>${num(now)} ${v.unit} · cel ${v.goal} ${v.unit}</small></div>`
@@ -80,11 +113,25 @@ function startUI(){
  }
  $('#metric').onchange=chart
  window.addEventListener('hashchange',navigate)
- const unit=()=>$('#unit').textContent=variables[$('#type').value].unit
- $('#type').onchange=unit
+ function updateUnit() {
+  $('#unit').textContent = variables[Number(type.value)].unit
+ }
+ function updateTypes() {
+  type.replaceChildren()
+  variables.forEach((variable, index)=>{
+   if (variable.category === category.value) type.add(new Option(variable.name, index))
+  })
+ }
+ category.onchange = ()=>{
+  updateTypes()
+  updateUnit()
+ }
+ type.onchange = updateUnit
  $('#add').onclick=()=>{
-  $('#type').value=$('#metric').value
-  unit()
+  category.value = variables[Number(metric.value)].category
+  updateTypes()
+  type.value = metric.value
+  updateUnit()
   $('#date').value=$('#date').max=day(0)
   $('#value').value=''
   $('dialog').showModal()
@@ -93,12 +140,12 @@ function startUI(){
  let timer
  $('#entry').onsubmit=e=>{
   e.preventDefault()
-  const i=Number($('#type').value)
+  const i=Number(type.value)
   rows.unshift({i,date:$('#date').value,value:$('#value').valueAsNumber})
   $('#metric').value=i
   $('dialog').close()
   render()
-  $('#notice').textContent='Dodano pomiar'
+  $('#notice').textContent=label('Dodano pomiar','Measurement added')
   clearTimeout(timer)
   timer=setTimeout(()=>$('#notice').textContent='',2400)
  }

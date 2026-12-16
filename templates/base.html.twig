@@ -35,5 +35,12 @@
     </div>
 </header>
 {% block body %}{% endblock %}
+<footer class="wrap site-footer">
+    {% block footer_note %}{% endblock %}
+    <div class="footer-links">
+        <a href="{{ path('app_privacy') }}">{{ 'privacy.link'|trans }}</a>
+        <a href="{{ path('app_privacy', {_fragment: 'cookies'}) }}">{{ 'privacy.cookies.title'|trans }}</a>
+    </div>
+</footer>
 </body>
 </html>

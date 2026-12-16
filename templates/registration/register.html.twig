@@ -49,6 +49,7 @@
                 {{ form_row(form.profileGoal, {row_attr: {class: 'field'}}) }}
             </fieldset>
 
+            <p class="registration-privacy"><a href="{{ path('app_privacy') }}">{{ 'privacy.registration'|trans }}</a></p>
             <button type="submit" class="primary">{{ 'auth.register.submit'|trans }}</button>
             {{ form_rest(form) }}
         {{ form_end(form, {render_rest: false}) }}

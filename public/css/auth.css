@@ -32,3 +32,4 @@
 .profile-avatar--photo{display:block;width:100%;height:100%}
 .profile-avatar--photo::before,.profile-avatar--photo::after{display:none}
 .profile-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.registration-privacy { margin: 18px 0 0; }

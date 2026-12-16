@@ -8,6 +8,10 @@
 <nav aria-label="Menu główne"><a href="#panel">Panel</a><a href="#pomiary">Pomiary</a><a href="#wykresy">Wykresy</a><a href="#cele">Cele</a><a href="#ustawienia">Ustawienia</a></nav>
 {% endblock %}
 
+{% block footer_note %}
+    <p>{{ 'dashboard.demo'|trans }}</p>
+{% endblock %}
+
 {% block body %}
 <main class="wrap">
     <div class="row heading"><div><small id="today"></small><h1 tabindex="-1">Twój panel</h1></div><button id="add" class="primary">＋ Dodaj pomiar</button></div>
@@ -22,12 +26,12 @@
     <section class="card" id="history"><div class="row"><h2>Ostatnie pomiary</h2><a href="#pomiary">Wszystkie →</a></div><div id="records"></div></section>
     <section class="card" id="settings"><h2>Wygląd</h2><p>Wybierz motyw aplikacji na tym urządzeniu.</p><div class="choices"><button data-mode="light">Jasny</button><button data-mode="dark">Ciemny</button></div>
         <h2 style="margin-top:22px">Język</h2><p>Wybierz język aplikacji.</p><div class="choices"><button type="button" data-locale="pl">Polski</button><button type="button" data-locale="en">English</button></div></section>
-    <footer>Wykresix · Wersja demonstracyjna · Wpisy są tymczasowe</footer>
 </main>
 <dialog aria-labelledby="modalTitle">
     <form id="entry">
         <div class="row"><h2 id="modalTitle">Dodaj pomiar</h2><button type="button" id="close" aria-label="Zamknij">×</button></div>
-        <label>Rodzaj pomiaru<select id="type"></select></label>
+        <label>{{ 'dashboard.category'|trans }}<select id="category" required></select></label>
+        <label>{{ 'dashboard.measurement_type'|trans }}<select id="type" required></select></label>
         <label>Data<input id="date" type="date" required></label>
         <label>Wynik (<span id="unit"></span>)<input id="value" type="number" step="0.01" min="0.01" max="99999" inputmode="decimal" required></label>
         <button class="primary">Zapisz pomiar</button>

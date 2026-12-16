@@ -69,3 +69,14 @@ input,form select,form .primary{display:block;width:100%;margin-top:6px}
  .heading{margin:34px 0 24px}
  .primary{padding:13px 20px;font-size:16px}
 }
+
+.site-footer { padding: 24px 0; }
+.site-footer p { margin: 0 0 8px; }
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 20px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.privacy-page { max-width: 760px; padding: 32px 0 0; }
+.privacy-page section { margin-top: 16px; }
+.privacy-page dt { margin-top: 12px; font-weight: 600; }
+.privacy-page dd { margin: 4px 0 0; color: var(--muted); }
+.privacy-page code { overflow-wrap: anywhere; }
+#cookies { scroll-margin-top: 16px; }

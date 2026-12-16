@@ -13,3 +13,8 @@ php -S 127.0.0.1:8000 -t public
 Otwórz `http://127.0.0.1:8000`. Na etapie konfiguracji frameworka nie ma jeszcze własnej strony głównej. W środowisku `dev` Symfony wyświetla ekran startowy.
 
 Zdjęcia profilowe są zapisywane lokalnie w katalogu var/profile-photos, poza katalogiem publicznym.
+
+Publiczna strona informacji o prywatności i cookies znajduje się pod /privacy.
+Przed publicznym wdrożeniem ustaw APP_PRIVACY_CONTROLLER i APP_PRIVACY_EMAIL oraz
+uzupełnij informacje właściwe dla wdrożenia, w tym podstawy przetwarzania, odbiorców
+danych i okresy przechowywania. Tekst w repozytorium opisuje wersję demonstracyjną.

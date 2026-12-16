@@ -62,3 +62,35 @@ profile:
         help: Co najmniej 8 znaków.
         save: Zmień hasło
         saved: Hasło zostało zmienione.
+dashboard:
+    category: Kategoria
+    measurement_type: Rodzaj pomiaru
+    demo: Wykresix · Wersja demonstracyjna · Wpisy są tymczasowe
+privacy:
+    title: Polityka prywatności i cookies
+    link: Polityka prywatności
+    registration: Przeczytaj politykę prywatności i cookies
+    intro: Ta strona opisuje dane używane w wersji demonstracyjnej Wykresix oraz sposób zapisywania ustawień w przeglądarce.
+    data:
+        title: Dane i ich wykorzystanie
+        account_label: Konto
+        account: Nazwa użytkownika, adres e-mail i skrót hasła służą do utworzenia i obsługi konta. E-mail jest identyfikatorem logowania.
+        profile_label: Profil
+        profile: Masa ciała, wzrost, cel i zdjęcie są opcjonalne. Podane wartości służą do uzupełnienia Twojego profilu. Dane konta i profilu pozostają w danej instalacji do usunięcia przez jej operatora.
+        measurements_label: Pomiary w panelu
+        measurements: Panel wyświetla przykładowe pomiary. Własne wpisy w tej wersji pozostają w pamięci otwartej strony i znikają po jej odświeżeniu.
+    contact:
+        title: Administrator i Twoje prawa
+        demo: Dane administratora i adres kontaktowy dla tej instalacji wymagają uzupełnienia przed publicznym udostępnieniem.
+        rights: Na warunkach określonych w RODO możesz m.in. uzyskać dostęp do danych, sprostować je, żądać ich usunięcia lub ograniczenia przetwarzania oraz złożyć skargę do właściwego organu nadzorczego. Nazwę użytkownika, e-mail i dane profilu możesz zmienić w ustawieniach konta.
+        gdpr: RODO · prawa osób i informacje o przetwarzaniu
+    cookies:
+        title: Cookies i pamięć przeglądarki
+        session_label: ciasteczko sesji
+        session: Domyślny identyfikator sesji podtrzymuje logowanie i obsługuje zabezpieczenia formularzy. Jest przechowywany przez sesję przeglądarki.
+        language_label: ciasteczko języka
+        language: Po wybraniu języka ciasteczko zapamiętuje ten wybór przez rok.
+        theme_label: pamięć lokalna
+        theme: Po zmianie motywu przeglądarka pamięta wybór jasnego lub ciemnego wyglądu do czasu wyczyszczenia danych witryny.
+        scope: Wersja demonstracyjna używa pamięci przeglądarki do obsługi sesji i zapamiętywania wybranych ustawień.
+        controls: Możesz usunąć dane Wykresix lub zablokować pliki cookies w ustawieniach przeglądarki. Usunięcie danych witryny usuwa zapisane preferencje. Zablokowanie ciasteczka sesji może uniemożliwić logowanie.
