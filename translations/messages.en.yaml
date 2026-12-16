@@ -1,0 +1,32 @@
+nav:
+    language: Language
+theme:
+    toggle: Change theme
+    to_dark: Switch to dark theme
+    to_light: Switch to light theme
+auth:
+    field:
+        email: E-mail
+        username: Username
+        password: Password
+        password_repeat: Repeat password
+    password:
+        show: Show
+        hide: Hide
+        show_aria: Show password
+        hide_aria: Hide password
+    login:
+        title: Log in
+        submit: Log in
+        no_account: Don't have an account?
+        register_link: Sign up
+    register:
+        title: Sign up
+        submit: Create account
+        have_account: Already have an account?
+        login_link: Log in
+    flash:
+        account_created: Your account has been created. You can now log in.
+validation:
+    password:
+        mismatch: The passwords must match.

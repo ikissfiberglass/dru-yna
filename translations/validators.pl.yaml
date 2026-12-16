@@ -1,0 +1,13 @@
+validation:
+    email:
+        blank: Podaj adres e-mail.
+        invalid: Podaj poprawny adres e-mail.
+        max: 'E-mail może mieć maksymalnie {{ limit }} znaków.'
+        unique: Konto z tym adresem e-mail już istnieje.
+    username:
+        blank: Podaj nazwę użytkownika.
+        min: 'Nazwa użytkownika musi mieć co najmniej {{ limit }} znaki.'
+        max: 'Nazwa użytkownika może mieć maksymalnie {{ limit }} znaków.'
+    password:
+        blank: Podaj hasło.
+        min: 'Hasło musi mieć co najmniej {{ limit }} znaków.'

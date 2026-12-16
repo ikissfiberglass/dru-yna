@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wykresix • Panel</title>
+    <link rel="stylesheet" href="css/wykresix.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<header><div class="bar wrap">
+    <a class="brand" href="#panel"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#bef860"/><path d="M6 22l7-10 5 11 5-11 5 9" stroke="#142420" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Wykresix</a>
+    <nav aria-label="Menu główne"><a href="#panel">Panel</a><a href="#pomiary">Pomiary</a><a href="#wykresy">Wykresy</a><a href="#cele">Cele</a><a href="#ustawienia">Ustawienia</a></nav>
+    <div class="lang" role="group" aria-label="Język / Language"><a href="/locale/pl" lang="pl" hreflang="pl">PL</a><a href="/locale/en" lang="en" hreflang="en">EN</a></div>
+    <button id="theme" aria-label="Zmień motyw"></button>
+    <a href="/logout">Wyloguj</a>
+</div></header>
+<main class="wrap">
+    <div class="row heading"><div><small id="today"></small><h1 tabindex="-1">Twój panel</h1></div><button id="add" class="primary">＋ Dodaj pomiar</button></div>
+    <div id="metrics"></div>
+    <div id="grid">
+        <section id="plot" class="card">
+            <div class="row"><h2>Postępy</h2><select aria-label="Rodzaj pomiaru" id="metric"></select></div>
+            <div id="chart"></div>
+        </section>
+        <section id="goals" class="card"><div class="row"><h2>Twoje cele</h2><a href="#cele">Szczegóły →</a></div><div id="targets"></div></section>
+    </div>
+    <section class="card" id="history"><div class="row"><h2>Ostatnie pomiary</h2><a href="#pomiary">Wszystkie →</a></div><div id="records"></div></section>
+    <section class="card" id="settings"><h2>Wygląd</h2><p>Wybierz motyw aplikacji na tym urządzeniu.</p><div class="choices"><button data-mode="light">Jasny</button><button data-mode="dark">Ciemny</button></div>
+        <h2 style="margin-top:22px">Język</h2><p>Wybierz język aplikacji.</p><div class="choices"><button type="button" data-locale="pl">Polski</button><button type="button" data-locale="en">English</button></div></section>
+    <footer>Wykresix · Wersja demonstracyjna · Wpisy są tymczasowe</footer>
+</main>
+<dialog aria-labelledby="modalTitle">
+    <form id="entry">
+        <div class="row"><h2 id="modalTitle">Dodaj pomiar</h2><button type="button" id="close" aria-label="Zamknij">×</button></div>
+        <label>Rodzaj pomiaru<select id="type"></select></label>
+        <label>Data<input id="date" type="date" required></label>
+        <label>Wynik (<span id="unit"></span>)<input id="value" type="number" step="0.01" min="0.01" max="99999" inputmode="decimal" required></label>
+        <button class="primary">Zapisz pomiar</button>
+    </form>
+</dialog>
+<div role="status" id="notice"></div>
+<script src="js/wykresix.js"></script>
+<script>
+    (function(){
+        var m=document.cookie.match(/(?:^|; )wykresix_locale=(pl|en)/),cur=m?m[1]:'pl';
+        document.querySelectorAll('.lang a').forEach(function(a){if(a.lang===cur)a.setAttribute('aria-current','true')});
+        document.querySelectorAll('[data-locale]').forEach(function(b){
+            b.setAttribute('aria-pressed',String(b.dataset.locale===cur));
+            b.onclick=function(){location.href='/locale/'+b.dataset.locale};
+        });
+    })();
+</script>
+</body></html>

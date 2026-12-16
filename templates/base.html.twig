@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ app.request.locale }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Wykresix{% endblock %} · Wykresix</title>
+    <link rel="stylesheet" href="/css/wykresix.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <script src="/js/auth.js"></script>
+</head>
+<body>
+<header>
+    <div class="bar wrap">
+        <a class="brand" href="{{ path('app_home') }}">
+            <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#bef860"/><path d="M6 22l7-10 5 11 5-11 5 9" stroke="#142420" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Wykresix
+        </a>
+        <div class="lang" role="group" aria-label="{{ 'nav.language'|trans }}">
+            {% for code in ['pl', 'en'] %}
+                <a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" hreflang="{{ code }}"{% if app.request.locale == code %} aria-current="true"{% endif %}>{{ code|upper }}</a>
+            {% endfor %}
+        </div>
+        <button id="theme" type="button" aria-label="{{ 'theme.toggle'|trans }}"
+                data-title-dark="{{ 'theme.to_dark'|trans }}" data-title-light="{{ 'theme.to_light'|trans }}"></button>
+    </div>
+</header>
+{% block body %}{% endblock %}
+</body>
+</html>

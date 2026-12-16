@@ -1,0 +1,32 @@
+nav:
+    language: Język
+theme:
+    toggle: Zmień motyw
+    to_dark: Włącz ciemny motyw
+    to_light: Włącz jasny motyw
+auth:
+    field:
+        email: E-mail
+        username: Nazwa użytkownika
+        password: Hasło
+        password_repeat: Powtórz hasło
+    password:
+        show: Pokaż
+        hide: Ukryj
+        show_aria: Pokaż hasło
+        hide_aria: Ukryj hasło
+    login:
+        title: Logowanie
+        submit: Zaloguj się
+        no_account: Nie masz konta?
+        register_link: Zarejestruj się
+    register:
+        title: Rejestracja
+        submit: Utwórz konto
+        have_account: Masz już konto?
+        login_link: Zaloguj się
+    flash:
+        account_created: Konto zostało utworzone. Możesz się zalogować.
+validation:
+    password:
+        mismatch: Hasła muszą być takie same.

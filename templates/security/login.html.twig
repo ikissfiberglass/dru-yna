@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'auth.login.title'|trans }}{% endblock %}
+
+{% block body %}
+<main class="wrap auth">
+    <section class="card auth-card">
+        <h1>{{ 'auth.login.title'|trans }}</h1>
+
+        {% for message in app.flashes('success') %}
+            <p class="alert ok" role="status">{{ message|trans }}</p>
+        {% endfor %}
+
+        {% if error %}
+            <p class="alert err" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ path('app_login') }}">
+            <div class="field">
+                <label for="email">{{ 'auth.field.email'|trans }}</label>
+                <input type="email" id="email" name="email" value="{{ last_email }}" autocomplete="email" required autofocus>
+            </div>
+
+            <div class="field">
+                <label for="password">{{ 'auth.field.password'|trans }}</label>
+                <span class="pass">
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                    {% include '_password_toggle.html.twig' with {target: 'password'} only %}
+                </span>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit" class="primary">{{ 'auth.login.submit'|trans }}</button>
+        </form>
+
+        <p class="auth-alt">{{ 'auth.login.no_account'|trans }} <a href="{{ path('app_register') }}">{{ 'auth.login.register_link'|trans }}</a></p>
+    </section>
+</main>
+{% endblock %}
