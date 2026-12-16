@@ -4,6 +4,13 @@ App\Entity\User:
             fields: [email]
             message: 'validation.email.unique'
             groups: [register]
+        - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
+            fields: [usernameKey, id]
+            ignoreNull: [usernameKey]
+            repositoryMethod: findConflictingUsername
+            errorPath: username
+            message: 'validation.username.unique'
+            groups: [profile]
     properties:
         email:
             - NotBlank:

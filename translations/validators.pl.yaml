@@ -5,6 +5,7 @@ validation:
         max: 'E-mail może mieć maksymalnie {{ limit }} znaków.'
         unique: Konto z tym adresem e-mail już istnieje.
     username:
+        unique: Ta nazwa użytkownika jest już zajęta.
         blank: Podaj nazwę użytkownika.
         min: 'Nazwa użytkownika musi mieć co najmniej {{ limit }} znaki.'
         max: 'Nazwa użytkownika może mieć maksymalnie {{ limit }} znaków.'

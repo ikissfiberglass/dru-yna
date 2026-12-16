@@ -6,12 +6,14 @@ namespace App\Entity;
 
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Polyfill\Mbstring\Mbstring;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[ORM\UniqueConstraint(name: 'UNIQ_USER_EMAIL', fields: ['email'])]
+#[ORM\UniqueConstraint(name: 'UNIQ_USER_USERNAME_KEY', fields: ['usernameKey'])]
 #[ORM\UniqueConstraint(name: 'UNIQ_USER_AVATAR_KEY', fields: ['avatarKey'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -25,6 +27,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 60)]
     private ?string $username = null;
+
+    #[ORM\Column(length: 180, nullable: true)]
+    private ?string $usernameKey = null;
 
     #[ORM\Column(type: 'decimal', precision: 8, scale: 3, nullable: true)]
     private ?string $bodyMassKg = null;
@@ -86,8 +91,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setUsername(?string $username): static
     {
         $this->username = $username === null ? null : trim($username);
+        $this->usernameKey = $this->username === null ? null : self::normalizeUsername($this->username);
 
         return $this;
+    }
+
+    public function getUsernameKey(): ?string
+    {
+        return $this->usernameKey;
+    }
+
+    public static function normalizeUsername(string $username): string
+    {
+        $username = trim($username);
+        $folded = defined('MB_CASE_FOLD')
+            ? mb_convert_case($username, MB_CASE_FOLD, 'UTF-8')
+            : Mbstring::mb_convert_case($username, Mbstring::MB_CASE_FOLD, 'UTF-8');
+
+        return \Normalizer::normalize($folded) ?: $folded;
     }
 
     public function getBodyMassKg(): ?string

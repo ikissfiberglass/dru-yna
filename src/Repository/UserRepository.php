@@ -22,6 +22,41 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         parent::__construct($registry, User::class);
     }
 
+    /**
+     * @param array{usernameKey: string, id: ?int} $criteria
+     * @return list<array{id: int|string}>
+     */
+    public function findConflictingUsername(array $criteria): array
+    {
+        $connection = $this->getEntityManager()->getConnection();
+        $query = $connection->createQueryBuilder()
+            ->select('id')
+            ->from('"user"')
+            ->where('username_key = :username')
+            ->setParameter('username', $criteria['usernameKey'])
+            ->setMaxResults(1);
+
+        if ($criteria['id'] !== null) {
+            $query->andWhere('id <> :id')->setParameter('id', $criteria['id']);
+        }
+
+        return $query->fetchAllAssociative();
+    }
+
+    public function findRegistrationConflict(User $user): ?string
+    {
+        if ($this->findConflictingUsername(['usernameKey' => $user->getUsernameKey(), 'id' => null]) !== []) {
+            return 'username';
+        }
+
+        $registeredEmail = $this->getEntityManager()->getConnection()->fetchOne(
+            'SELECT 1 FROM "user" WHERE email = ?',
+            [$user->getEmail()],
+        );
+
+        return $registeredEmail === false ? null : 'email';
+    }
+
     /** @param array{mass?: array{value: ?string, date: ?string}, height?: string, goal?: string} $expected */
     public function updateProfile(User $user, User $profile, bool $rename, array $expected): bool
     {
@@ -35,7 +70,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->setParameter('id', $user->getId());
 
         if ($rename) {
-            $update->set('u.username', ':username')->setParameter('username', $profile->getUsername());
+            $update
+                ->set('u.username', ':username')
+                ->set('u.usernameKey', ':usernameKey')
+                ->setParameter('username', $profile->getUsername())
+                ->setParameter('usernameKey', $profile->getUsernameKey());
         }
         if (isset($expected['mass'])) {
             $update

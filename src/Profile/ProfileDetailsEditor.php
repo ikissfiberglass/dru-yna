@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Form\GoalsFormType;
 use App\Form\ProfileFormType;
 use App\Repository\UserRepository;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -60,7 +61,20 @@ final class ProfileDetailsEditor
         }
         $rename = $form->has('username') && $profile->getUsername() !== $user->getUsername();
 
-        if (!$this->users->updateProfile($user, $profile, $rename, $expected)) {
+        try {
+            $updated = $this->users->updateProfile($user, $profile, $rename, $expected);
+        } catch (UniqueConstraintViolationException $exception) {
+            if (!$rename) {
+                throw $exception;
+            }
+            $form->get('username')->addError(new FormError(
+                $this->translator->trans('validation.username.unique', domain: 'validators'),
+            ));
+
+            return false;
+        }
+
+        if (!$updated) {
             $form->addError(new FormError(
                 $this->translator->trans('validation.profile.details_changed', domain: 'validators'),
             ));

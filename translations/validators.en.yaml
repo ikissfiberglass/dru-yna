@@ -5,6 +5,7 @@ validation:
         max: 'The e-mail can be at most {{ limit }} characters long.'
         unique: An account with this e-mail address already exists.
     username:
+        unique: This username is already taken.
         blank: Enter a username.
         min: 'The username must be at least {{ limit }} characters long.'
         max: 'The username can be at most {{ limit }} characters long.'
