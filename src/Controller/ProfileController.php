@@ -38,6 +38,7 @@ final class ProfileController extends AbstractController
     {
         // Form submissions must not change the e-mail in the security token before validation.
         $proposedUser = (clone $user)->setEmail(null);
+        $previousBodyMass = $user->getBodyMassKg();
         $forms = [
             'details' => $this->createForm(ProfileFormType::class, $user),
             'photo' => $this->createForm(ProfilePhotoFormType::class),
@@ -53,7 +54,7 @@ final class ProfileController extends AbstractController
 
             if ($form->isValid()) {
                 $message = match ($section) {
-                    'details' => $this->saveDetails(),
+                    'details' => $this->saveDetails($user, $previousBodyMass),
                     'photo' => $this->savePhoto($user, $form),
                     'email' => $this->saveEmail($user, $proposedUser, $form),
                     'password' => $this->savePassword($user, $form),
@@ -87,8 +88,11 @@ final class ProfileController extends AbstractController
         ], public: false, autoLastModified: false);
     }
 
-    private function saveDetails(): string
+    private function saveDetails(User $user, ?string $previousBodyMass): string
     {
+        if ((float) $user->getBodyMassKg() !== (float) $previousBodyMass) {
+            $user->clearBodyMassMeasurementDate();
+        }
         $this->entityManager->flush();
 
         return 'profile.saved';
@@ -128,9 +132,18 @@ final class ProfileController extends AbstractController
         return 'profile.email.saved';
     }
 
-    private function savePassword(User $user, FormInterface $form): string
+    private function savePassword(User $user, FormInterface $form): ?string
     {
-        $user->setPassword($this->passwordHasher->hashPassword($user, $form->get('newPassword')->getData()));
+        $newPassword = $form->get('newPassword')->getData();
+        if ($this->passwordHasher->isPasswordValid($user, $newPassword)) {
+            $form->get('newPassword')->get('first')->addError(new FormError(
+                $this->translator->trans('validation.password.same', domain: 'validators'),
+            ));
+
+            return null;
+        }
+
+        $user->setPassword($this->passwordHasher->hashPassword($user, $newPassword));
         $this->entityManager->flush();
 
         return 'profile.password.saved';

@@ -1,0 +1,7 @@
+<nav aria-label="{{ 'nav.dashboard_navigation'|trans }}">
+    {% for section in ['panel', 'pomiary', 'wykresy', 'cele', 'ustawienia'] %}
+        <a href="{{ app.current_route == 'app_home' ? '#' ~ section : path('app_home', {_fragment: section}) }}">
+            {{ ('nav.dashboard.' ~ section)|trans }}
+        </a>
+    {% endfor %}
+</nav>

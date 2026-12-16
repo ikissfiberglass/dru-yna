@@ -9,6 +9,7 @@ validation:
         min: 'The username must be at least {{ limit }} characters long.'
         max: 'The username can be at most {{ limit }} characters long.'
     password:
+        same: Your new password must differ from your current password.
         mismatch: Passwords must match.
         current_invalid: The current password is incorrect.
         blank: Enter a password.

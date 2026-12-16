@@ -80,3 +80,8 @@ input,form select,form .primary{display:block;width:100%;margin-top:6px}
 .privacy-page dd { margin: 4px 0 0; color: var(--muted); }
 .privacy-page code { overflow-wrap: anywhere; }
 #cookies { scroll-margin-top: 16px; }
+
+#goals h3 { margin: 14px 0 6px; font-size: 15px; }
+.dashboard-profile-goal { margin-top: 12px; padding: 2px 0 12px; border-bottom: 1px solid var(--line); }
+.dashboard-profile-goal p { margin: 0 0 8px; overflow-wrap: anywhere; color: var(--ink); }
+.dashboard-profile-goal a { display: inline-block; margin-top: 8px; }

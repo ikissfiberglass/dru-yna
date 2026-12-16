@@ -15,7 +15,9 @@
         <a class="brand" href="{% block brand_href %}{{ path('app_home') }}{% endblock %}">
             <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#bef860"/><path d="M6 22l7-10 5 11 5-11 5 9" stroke="#142420" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Wykresix
         </a>
-        {% block navigation %}{% endblock %}
+        {% if app.user %}
+            {% include '_dashboard_navigation.html.twig' %}
+        {% endif %}
         <div class="header-actions">
             <div class="lang" role="group" aria-label="{{ 'nav.language'|trans }}">
                 {% for code in ['pl', 'en'] %}

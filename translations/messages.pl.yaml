@@ -1,4 +1,11 @@
 nav:
+    dashboard_navigation: Menu główne
+    dashboard:
+        panel: Panel
+        pomiary: Pomiary
+        wykresy: Wykresy
+        cele: Cele
+        ustawienia: Ustawienia
     language: Język
     logout: Wyloguj
 theme:
@@ -65,7 +72,16 @@ profile:
 dashboard:
     category: Kategoria
     measurement_type: Rodzaj pomiaru
-    demo: Wykresix · Wersja demonstracyjna · Wpisy są tymczasowe
+    demo: Wykresix · Wersja demonstracyjna · Pomiary próbne są tymczasowe
+    body_mass:
+        session_expired: Odśwież panel i spróbuj ponownie.
+        date_invalid: Podaj poprawną datę pomiaru.
+    goals:
+        title: Twoje cele
+        profile: Cel z profilu
+        empty: Ustaw cel w profilu.
+        edit: Edytuj dane w profilu
+        examples: Przykładowe cele
 privacy:
     title: Polityka prywatności i cookies
     link: Polityka prywatności
@@ -78,7 +94,7 @@ privacy:
         profile_label: Profil
         profile: Masa ciała, wzrost, cel i zdjęcie są opcjonalne. Podane wartości służą do uzupełnienia Twojego profilu. Dane konta i profilu pozostają w danej instalacji do usunięcia przez jej operatora.
         measurements_label: Pomiary w panelu
-        measurements: Panel wyświetla przykładowe pomiary. Własne wpisy w tej wersji pozostają w pamięci otwartej strony i znikają po jej odświeżeniu.
+        measurements: Panel zawiera przykładowe pomiary. Najnowsza masa ciała wpisana w panelu jest zapisywana w profilu razem z datą. Pozostałe wpisy w panelu są tymczasowe i znikają po odświeżeniu.
     contact:
         title: Administrator i Twoje prawa
         demo: Dane administratora i adres kontaktowy dla tej instalacji wymagają uzupełnienia przed publicznym udostępnieniem.

@@ -9,7 +9,7 @@ function startUI(){
   habits: label('Codzienne nawyki', 'Daily habits')
  }
  const variables = [
-  {category:'body',name:label('Masa ciała','Body weight'),unit:'kg',goal:72,color:'#51bc88',values:[77,76.4,76.6,75.8,75.3,75.6,75,74.8,74.1,74.3,73.8,73.5]},
+  {key:'body-mass',category:'body',name:label('Masa ciała','Body weight'),unit:'kg'},
   {category:'body',name:label('Obwód talii','Waist circumference'),unit:'cm',goal:80,color:'#a28af2',values:[89,88,87,86,86.5,85,84.5,84]},
   {category:'activity',name:label('Bieg','Running'),unit:'km',goal:10,color:'#ef9956',values:[3,4,3.8,5.2,6,6.8,7.5]},
   {category:'activity',name:label('Spacer','Walking'),unit:'km'},
@@ -18,17 +18,32 @@ function startUI(){
   {category:'habits',name:label('Sen','Sleep'),unit:'h'},
   {category:'habits',name:label('Wypita woda','Water intake'),unit:'l'}
  ]
+ const bodyMassIndex = variables.findIndex(variable=>variable.key === 'body-mass')
+ const entry = $('#entry')
+ const entryError = $('#entry-error')
+ const saveButton = entry.querySelector('button[type="submit"]')
+ let bodyMass = entry.dataset.massValue === '' ? null : Number(entry.dataset.massValue)
  const day=offset=>{
   const d=new Date()
   d.setDate(d.getDate()-offset)
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
  }
  const date=s=>s.split('-').reverse().join('.')
- const num=n=>n.toLocaleString(label('pl-PL','en-GB'),{maximumFractionDigits:2})
+ const num=n=>n.toLocaleString(label('pl-PL','en-GB'),{maximumFractionDigits:3})
  const rows=[]
  variables.forEach((v,i)=>{
   v.values?.forEach((value,k)=>rows.push({i,value,date:day((v.values.length-1-k)*2+i)}))
  })
+ function rememberBodyMass(date, value) {
+  const previous = rows.find(row=>row.i === bodyMassIndex && row.date === date)
+  if (previous) {
+   previous.value = value
+  } else {
+   rows.unshift({i:bodyMassIndex,date,value})
+  }
+ }
+ if (entry.dataset.massDate && bodyMass !== null) rememberBodyMass(entry.dataset.massDate, bodyMass)
+
  const category = $('#category')
  const type = $('#type')
  const metric = $('#metric')
@@ -46,7 +61,12 @@ function startUI(){
  let page='panel'
  function chart(){
   const i=Number($('#metric').value), v=variables[i], data=items(i).reverse()
-  if(!data.length){$('#chart').textContent=label('Brak pomiarów','No measurements yet');return}
+  if (!data.length) {
+   $('#chart').textContent = i === bodyMassIndex && bodyMass !== null
+    ? label('Masa ciała z profilu', 'Body weight from profile') + ' · ' + num(bodyMass) + ' kg'
+    : label('Brak pomiarów','No measurements yet')
+   return
+  }
   const numbers=data.map(r=>r.value)
   const low=Math.min(...numbers), high=Math.max(...numbers)
   const points=numbers.map((n,k)=>[2+596*k/Math.max(1,data.length-1),high===low?85:150-130*(n-low)/(high-low)])
@@ -64,12 +84,13 @@ function startUI(){
   rows.sort((a,b)=>b.date.localeCompare(a.date))
   $('#metrics').innerHTML=''
   $('#targets').innerHTML=''
+  $('#goal-body-mass').textContent = bodyMass === null ? '—' : num(bodyMass) + ' kg'
   variables.forEach((v,i)=>{
    const [latest, previous] = items(i)
-   if (!latest) return
+   const now = i === bodyMassIndex ? bodyMass : latest?.value
+   if (now == null) return
 
-   const now = latest.value
-   let summary = label('Pierwszy pomiar','First measurement')
+   let summary = latest ? label('Pierwszy pomiar','First measurement') : label('Z profilu','From profile')
    if (previous) {
     const diff = now - previous.value
     summary = (diff > 0 ? '+' : '') + num(diff) + ' ' + v.unit + ' ' + label('od poprzedniego wpisu','since the last entry')
@@ -86,7 +107,13 @@ function startUI(){
   $('#records').innerHTML=rows.slice(0,page==='panel'?4:rows.length).map(r=>`<div class="record"><span>${variables[r.i].name}</span><small>${date(r.date)}</small><b>${num(r.value)} ${variables[r.i].unit}</b></div>`).join('')
   chart()
  }
- const titles={panel:'Twój panel',pomiary:'Pomiary',wykresy:'Wykresy',cele:'Cele',ustawienia:'Ustawienia'}
+ const titles={
+  panel:label('Twój panel','Your dashboard'),
+  pomiary:label('Pomiary','Measurements'),
+  wykresy:label('Wykresy','Charts'),
+  cele:label('Cele','Goals'),
+  ustawienia:label('Ustawienia','Settings')
+ }
  function navigate(){
   const hash=location.hash.slice(1)
   page=Object.hasOwn(titles,hash)?hash:'panel'
@@ -103,7 +130,7 @@ function startUI(){
   $('#history').hidden=!['panel','pomiary'].includes(page)
   $('#settings').hidden=page!=='ustawienia'
   $('#add').hidden=page==='ustawienia'
-  all('section a').forEach(a=>a.hidden=page!=='panel')
+  all('[data-panel-link]').forEach(a=>a.hidden=page!=='panel')
   render()
   window.scrollTo(0,0)
  }
@@ -113,8 +140,13 @@ function startUI(){
  }
  $('#metric').onchange=chart
  window.addEventListener('hashchange',navigate)
+ window.addEventListener('pageshow',event=>{
+  if (event.persisted) location.reload()
+ })
  function updateUnit() {
-  $('#unit').textContent = variables[Number(type.value)].unit
+  const index = Number(type.value)
+  $('#unit').textContent = variables[index].unit
+  $('#value').min = $('#value').step = index === bodyMassIndex ? '0.001' : '0.01'
  }
  function updateTypes() {
   type.replaceChildren()
@@ -134,14 +166,48 @@ function startUI(){
   updateUnit()
   $('#date').value=$('#date').max=day(0)
   $('#value').value=''
+  entryError.hidden = true
   $('dialog').showModal()
  }
  $('#close').onclick=()=>$('dialog').close()
  let timer
- $('#entry').onsubmit=e=>{
-  e.preventDefault()
-  const i=Number(type.value)
-  rows.unshift({i,date:$('#date').value,value:$('#value').valueAsNumber})
+ entry.onsubmit=async event=>{
+  event.preventDefault()
+  const i = Number(type.value)
+  const date = $('#date').value
+  const value = $('#value').value
+  if (i === bodyMassIndex) {
+   if (saveButton.disabled) return
+
+   const genericError = label('Nie udało się zapisać masy ciała. Spróbuj ponownie.', 'Could not save your body weight. Try again.')
+   entryError.hidden = true
+   saveButton.disabled = true
+   try {
+    const response = await fetch(entry.dataset.massUrl, {
+     method: 'POST',
+     body: new URLSearchParams({_token:entry.dataset.massToken, date, value}),
+     headers: {Accept:'application/json'}
+    })
+    const saved = await response.json()
+    if (!response.ok) {
+     entryError.textContent = saved.error || genericError
+     entryError.hidden = false
+     return
+    }
+
+    rememberBodyMass(date, Number(value))
+    bodyMass = saved.value === null ? null : Number(saved.value)
+    if (saved.date && bodyMass !== null) rememberBodyMass(saved.date, bodyMass)
+   } catch {
+    entryError.textContent = genericError
+    entryError.hidden = false
+    return
+   } finally {
+    saveButton.disabled = false
+   }
+  } else {
+   rows.unshift({i,date,value:Number(value)})
+  }
   $('#metric').value=i
   $('dialog').close()
   render()

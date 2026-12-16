@@ -28,6 +28,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'decimal', precision: 8, scale: 3, nullable: true)]
     private ?string $bodyMassKg = null;
 
+    #[ORM\Column(type: 'date_immutable', nullable: true)]
+    private ?\DateTimeImmutable $bodyMassMeasuredOn = null;
+
     #[ORM\Column(type: 'decimal', precision: 7, scale: 2, nullable: true)]
     private ?string $heightCm = null;
 
@@ -81,6 +84,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setBodyMassKg(?string $bodyMassKg): void
     {
         $this->bodyMassKg = $bodyMassKg === null ? null : str_replace(',', '.', $bodyMassKg);
+    }
+
+    public function getBodyMassMeasuredOn(): ?\DateTimeImmutable
+    {
+        return $this->bodyMassMeasuredOn;
+    }
+
+    public function clearBodyMassMeasurementDate(): void
+    {
+        $this->bodyMassMeasuredOn = null;
     }
 
     public function getHeightCm(): ?string

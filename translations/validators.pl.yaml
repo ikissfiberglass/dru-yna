@@ -9,6 +9,7 @@ validation:
         min: 'Nazwa użytkownika musi mieć co najmniej {{ limit }} znaki.'
         max: 'Nazwa użytkownika może mieć maksymalnie {{ limit }} znaków.'
     password:
+        same: Nowe hasło musi różnić się od obecnego.
         mismatch: Hasła muszą być takie same.
         current_invalid: Obecne hasło jest nieprawidłowe.
         blank: Podaj hasło.

@@ -1,4 +1,11 @@
 nav:
+    dashboard_navigation: Main navigation
+    dashboard:
+        panel: Dashboard
+        pomiary: Measurements
+        wykresy: Charts
+        cele: Goals
+        ustawienia: Settings
     language: Language
     logout: Log out
 theme:
@@ -65,7 +72,16 @@ profile:
 dashboard:
     category: Category
     measurement_type: Measurement type
-    demo: Wykresix · Demo · Entries are temporary
+    demo: Wykresix · Demo · Sample entries are temporary
+    body_mass:
+        session_expired: Refresh the dashboard and try again.
+        date_invalid: Enter a valid measurement date.
+    goals:
+        title: Your goals
+        profile: Profile goal
+        empty: Set a goal in your profile.
+        edit: Edit profile details
+        examples: Sample goals
 privacy:
     title: Privacy and cookie policy
     link: Privacy policy
@@ -78,7 +94,7 @@ privacy:
         profile_label: Profile
         profile: Body weight, height, your goal and a photo are optional. The values you provide fill in your profile. Account and profile data remain in this installation until its operator deletes them.
         measurements_label: Dashboard measurements
-        measurements: The dashboard shows sample measurements. In this version, entries you add stay in the open page and disappear when you refresh.
+        measurements: The dashboard contains sample measurements. The latest body weight entered on the dashboard is saved to your profile with its date. Other entries are temporary and disappear when you refresh the page.
     contact:
         title: Data controller and your rights
         demo: The data controller and a contact address for this installation need to be provided before public deployment.
