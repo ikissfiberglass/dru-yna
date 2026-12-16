@@ -128,3 +128,6 @@
         border-left: 1px solid var(--line);
     }
 }
+
+.profile-measurements input:disabled { background: var(--soft); color: var(--muted); }
+.profile-goals-link { margin: 8px 0 0; }

@@ -23,12 +23,14 @@ final class ProfileFormType extends AbstractType
                 'attr' => ['autocomplete' => 'nickname'],
             ])
             ->add('bodyMassKg', TextType::class, [
+                'disabled' => $options['body_mass_disabled'],
                 'label' => 'auth.field.body_mass',
                 'required' => false,
                 'empty_data' => null,
                 'attr' => ['inputmode' => 'decimal'],
             ])
             ->add('heightCm', TextType::class, [
+                'disabled' => $options['height_disabled'],
                 'label' => 'auth.field.height',
                 'required' => false,
                 'empty_data' => null,
@@ -41,14 +43,14 @@ final class ProfileFormType extends AbstractType
                 'attr' => ['maxlength' => 24],
             ]);
 
-        if ($options['body_mass_snapshot'] !== null) {
-            $builder->add('bodyMassSnapshot', HiddenType::class, [
+        if ($options['details_snapshot'] !== null) {
+            $builder->add('detailsSnapshot', HiddenType::class, [
                 'mapped' => false,
-                'data' => $options['body_mass_snapshot'],
+                'data' => $options['details_snapshot'],
                 'constraints' => [
                     new NotBlank(message: 'validation.profile.reload', groups: ['profile']),
                     new Regex(
-                        pattern: '/\A(?:[0-9]{1,5}(?:\.[0-9]{1,3})?)?\|(?:[0-9]{4}-[0-9]{2}-[0-9]{2})?\z/',
+                        pattern: '/\A(?:[0-9]{1,5}(?:\.[0-9]{1,3})?)?\|(?:[0-9]{4}-[0-9]{2}-[0-9]{2})?\|(?:[0-9]{1,5}(?:\.[0-9]{1,2})?)?\|.{0,24}\z/us',
                         message: 'validation.profile.reload',
                         groups: ['profile'],
                     ),
@@ -63,8 +65,12 @@ final class ProfileFormType extends AbstractType
             'data_class' => User::class,
             'validation_groups' => ['profile'],
             'csrf_token_id' => 'edit_profile',
-            'body_mass_snapshot' => null,
+            'details_snapshot' => null,
+            'body_mass_disabled' => false,
+            'height_disabled' => false,
         ]);
-        $resolver->setAllowedTypes('body_mass_snapshot', ['null', 'string']);
+        $resolver->setAllowedTypes('details_snapshot', ['null', 'string']);
+        $resolver->setAllowedTypes('body_mass_disabled', 'bool');
+        $resolver->setAllowedTypes('height_disabled', 'bool');
     }
 }

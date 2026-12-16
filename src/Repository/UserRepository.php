@@ -22,29 +22,44 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         parent::__construct($registry, User::class);
     }
 
-    /** @param array{value: ?string, date: ?string}|null $expectedMass */
-    public function updateProfile(User $user, User $profile, ?array $expectedMass): bool
+    /** @param array{mass?: array{value: ?string, date: ?string}, height?: string, goal?: string} $expected */
+    public function updateProfile(User $user, User $profile, bool $rename, array $expected): bool
     {
+        if (!$rename && $expected === []) {
+            return true;
+        }
+
         $update = $this->createQueryBuilder('u')
             ->update()
-            ->set('u.username', ':username')
-            ->set('u.heightCm', ':height')
-            ->set('u.profileGoal', ':goal')
             ->where('u.id = :id')
-            ->setParameter('id', $user->getId())
-            ->setParameter('username', $profile->getUsername())
-            ->setParameter('height', $profile->getHeightCm())
-            ->setParameter('goal', $profile->getProfileGoal());
+            ->setParameter('id', $user->getId());
 
-        if ($expectedMass !== null) {
+        if ($rename) {
+            $update->set('u.username', ':username')->setParameter('username', $profile->getUsername());
+        }
+        if (isset($expected['mass'])) {
             $update
                 ->set('u.bodyMassKg', ':mass')
                 ->set('u.bodyMassMeasuredOn', 'NULL')
                 ->andWhere('u.bodyMassKg = :previousMass OR (u.bodyMassKg IS NULL AND :previousMass IS NULL)')
                 ->andWhere('u.bodyMassMeasuredOn = :previousDate OR (u.bodyMassMeasuredOn IS NULL AND :previousDate IS NULL)')
                 ->setParameter('mass', $profile->getBodyMassKg())
-                ->setParameter('previousMass', $expectedMass['value'])
-                ->setParameter('previousDate', $expectedMass['date']);
+                ->setParameter('previousMass', $expected['mass']['value'])
+                ->setParameter('previousDate', $expected['mass']['date']);
+        }
+        if (isset($expected['height'])) {
+            $update
+                ->set('u.heightCm', ':height')
+                ->andWhere('u.heightCm = :previousHeight OR (u.heightCm IS NULL AND :previousHeight IS NULL)')
+                ->setParameter('height', $profile->getHeightCm())
+                ->setParameter('previousHeight', $expected['height'] === '' ? null : $expected['height']);
+        }
+        if (isset($expected['goal'])) {
+            $update
+                ->set('u.profileGoal', ':goal')
+                ->andWhere('u.profileGoal = :previousGoal OR (u.profileGoal IS NULL AND :previousGoal IS NULL)')
+                ->setParameter('goal', $profile->getProfileGoal())
+                ->setParameter('previousGoal', $expected['goal'] === '' ? null : $expected['goal']);
         }
 
         return $update->getQuery()->execute() === 1;

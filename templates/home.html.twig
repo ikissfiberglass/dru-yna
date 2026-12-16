@@ -18,15 +18,28 @@
             <div id="chart"></div>
         </section>
         <section id="goals" class="card">
-            <div class="row"><h2>{{ 'dashboard.goals.title'|trans }}</h2><a href="#cele" data-panel-link>Szczegóły →</a></div>
-            <div class="dashboard-profile-goal">
+            <div class="row"><h2>{{ 'dashboard.goals.title'|trans }}</h2><a href="#cele" data-panel-link>{{ 'dashboard.goals.edit'|trans }} →</a></div>
+            <div class="dashboard-profile-goal" data-panel-link>
                 <h3>{{ 'dashboard.goals.profile'|trans }}</h3>
                 <p id="profile-goal-value">{{ app.user.profileGoal ?? 'dashboard.goals.empty'|trans }}</p>
                 <div class="row">
                     <small>{{ 'auth.field.body_mass'|trans }}</small>
                     <strong id="goal-body-mass">—</strong>
                 </div>
-                <a href="{{ path('app_profile', {_fragment: 'profile-details'}) }}">{{ 'dashboard.goals.edit'|trans }}</a>
+            </div>
+            <div id="goals-editor" data-submitted="{{ goalsForm.vars.submitted ? 'true' : 'false' }}" hidden>
+                {% for message in app.flashes('goals_success') %}
+                    <p class="alert ok" role="status">{{ message|trans }}</p>
+                {% endfor %}
+                {{ form_start(goalsForm, {attr: {novalidate: 'novalidate', class: 'goals-form'}}) }}
+                    {{ form_errors(goalsForm) }}
+                    <div class="goal-measurements">
+                        {{ form_row(goalsForm.bodyMassKg, {row_attr: {class: 'field'}}) }}
+                        {{ form_row(goalsForm.heightCm, {row_attr: {class: 'field'}}) }}
+                    </div>
+                    {{ form_row(goalsForm.profileGoal, {row_attr: {class: 'field'}}) }}
+                    <button class="primary" type="submit">{{ 'dashboard.goals.save'|trans }}</button>
+                {{ form_end(goalsForm) }}
             </div>
             <h3>{{ 'dashboard.goals.examples'|trans }}</h3>
             <div id="targets"></div>

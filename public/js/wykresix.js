@@ -58,7 +58,9 @@ function startUI(){
  }
  $('#today').textContent=new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})
  const items=i=>rows.filter(r=>r.i===i)
- let page='panel'
+ const goalsEditor = $('#goals-editor')
+ const initialPage = goalsEditor.dataset.submitted === 'true' ? 'cele' : 'panel'
+ let page = initialPage
  function chart(){
   const i=Number($('#metric').value), v=variables[i], data=items(i).reverse()
   if (!data.length) {
@@ -116,7 +118,7 @@ function startUI(){
  }
  function navigate(){
   const hash=location.hash.slice(1)
-  page=Object.hasOwn(titles,hash)?hash:'panel'
+  page=Object.hasOwn(titles,hash)?hash:initialPage
   $('h1').textContent=titles[page]
   document.title=titles[page]+' · Wykresix'
   all('nav a').forEach(a=>{
@@ -127,6 +129,7 @@ function startUI(){
   $('#grid').hidden=!['panel','cele','wykresy'].includes(page)
   $('#plot').hidden=page==='cele'
   $('#goals').hidden=page==='wykresy'
+  goalsEditor.hidden=page!=='cele'
   $('#history').hidden=!['panel','pomiary'].includes(page)
   $('#settings').hidden=page!=='ustawienia'
   $('#add').hidden=page==='ustawienia'
@@ -143,6 +146,16 @@ function startUI(){
  window.addEventListener('pageshow',event=>{
   if (event.persisted) location.reload()
  })
+ function synchronizeGoalsMass(value, date) {
+  const input = $('#goals_form_bodyMassKg')
+  const snapshot = $('#goals_form_detailsSnapshot')
+  const [original, , ...otherValues] = snapshot.value.split('|')
+
+  if (Number(input.value.trim().replace(',', '.')) === Number(original)) {
+   input.value = value ?? ''
+   snapshot.value = [value ?? '', date ?? '', ...otherValues].join('|')
+  }
+ }
  function updateUnit() {
   const index = Number(type.value)
   $('#unit').textContent = variables[index].unit
@@ -198,6 +211,7 @@ function startUI(){
     rememberBodyMass(date, Number(value))
     bodyMass = saved.value === null ? null : Number(saved.value)
     if (saved.date && bodyMass !== null) rememberBodyMass(saved.date, bodyMass)
+    synchronizeGoalsMass(saved.value, saved.date)
    } catch {
     entryError.textContent = genericError
     entryError.hidden = false

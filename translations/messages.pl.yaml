@@ -47,6 +47,7 @@ profile:
     save: Zapisz zmiany
     saved: Dane profilu zostały zapisane.
     back: Wróć do panelu
+    edit_in_goals: Zmień masę ciała i wzrost w Celach
     details: Dane profilu
     security: Bezpieczeństwo konta
     current_password: Obecne hasło
@@ -78,9 +79,11 @@ dashboard:
         date_invalid: Podaj poprawną datę pomiaru.
     goals:
         title: Twoje cele
-        profile: Cel z profilu
-        empty: Ustaw cel w profilu.
-        edit: Edytuj dane w profilu
+        profile: Cel osobisty
+        empty: Ustaw cel w zakładce Cele lub w profilu.
+        edit: Edytuj
+        save: Zapisz zmiany
+        saved: Dane i cel zostały zapisane.
         examples: Przykładowe cele
 privacy:
     title: Polityka prywatności i cookies

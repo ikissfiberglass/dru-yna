@@ -24,6 +24,9 @@
                     {{ form_row(details.bodyMassKg, {row_attr: {class: 'field'}}) }}
                     {{ form_row(details.heightCm, {row_attr: {class: 'field'}}) }}
                 </div>
+                <p class="profile-goals-link">
+                    <a href="{{ path('app_home', {_fragment: 'cele'}) }}">{{ 'profile.edit_in_goals'|trans }}</a>
+                </p>
                 {{ form_row(details.profileGoal, {row_attr: {class: 'field'}}) }}
                 <button type="submit" class="primary">{{ 'profile.save'|trans }}</button>
             {{ form_end(details) }}

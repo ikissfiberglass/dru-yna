@@ -47,6 +47,7 @@ profile:
     save: Save changes
     saved: Your profile details have been saved.
     back: Back to dashboard
+    edit_in_goals: Change body weight and height in Goals
     details: Profile details
     security: Account security
     current_password: Current password
@@ -78,9 +79,11 @@ dashboard:
         date_invalid: Enter a valid measurement date.
     goals:
         title: Your goals
-        profile: Profile goal
-        empty: Set a goal in your profile.
-        edit: Edit profile details
+        profile: Personal goal
+        empty: Set a goal in Goals or in your profile.
+        edit: Edit
+        save: Save changes
+        saved: Your details and goal have been saved.
         examples: Sample goals
 privacy:
     title: Privacy and cookie policy
