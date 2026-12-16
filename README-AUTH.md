@@ -2,23 +2,9 @@
 
 Logowanie przez **e-mail + hasło**, rejestracja (e-mail, nazwa użytkownika, hasło x2).
 
-## Jak wdrożyć w repo drużyny (kolejność ma znaczenie!)
+## Uruchomienie
 
-1. Najpierw doinstaluj pakiety (Flex wygeneruje własne pliki konfiguracji):
-
-       composer require twig form validator security translation orm
-
-   Jeśli Flex zapyta o recepty Dockera – odpowiedz `n`.
-2. Dopiero teraz skopiuj zawartość tego folderu do głównego katalogu projektu
-   i zgódź się na **nadpisanie** plików: `.env`, `.env.dev`,
-   `config/packages/security.yaml`, `config/packages/translation.yaml`.
-   Reszta to nowe pliki.
-3. Uruchom migracje SQLite (także dla istniejącej bazy utworzonej przez schema:update):
-
-       php bin/console doctrine:migrations:migrate --no-interaction
-
-4. Uruchom: `php -S localhost:8000 -t public` i wejdź na http://localhost:8000
-5. Zacommituj także `composer.json` i `composer.lock`.
+Zależności i konfiguracja logowania są już zapisane w repozytorium. Zainstaluj pakiety, wykonaj migracje i uruchom serwer według [README](README.md#uruchomienie-lokalne).
 
 ## Uwaga: GUI kolegów
 Pliki `HomeController.php`, `home.html`, `wykresix.css`, `wykresix.js` leżały w podfolderze

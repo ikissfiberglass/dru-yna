@@ -12,6 +12,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[ORM\UniqueConstraint(name: 'UNIQ_USER_EMAIL', fields: ['email'])]
+#[ORM\UniqueConstraint(name: 'UNIQ_USER_AVATAR_KEY', fields: ['avatarKey'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -37,6 +38,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 24, nullable: true)]
     private ?string $profileGoal = null;
 
+    #[ORM\Column(length: 39, nullable: true)]
+    private ?string $avatarKey = null;
+
     /** @var list<string> */
     #[ORM\Column(type: 'json')]
     private array $roles = [];
@@ -44,6 +48,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /** Zahaszowane hasło */
     #[ORM\Column]
     private ?string $password = null;
+
+    public function __construct()
+    {
+        $this->avatarKey = bin2hex(random_bytes(16));
+    }
+
+    public function getAvatarKey(): ?string
+    {
+        return $this->avatarKey;
+    }
 
     public function getId(): ?int
     {
@@ -91,10 +105,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->bodyMassMeasuredOn;
     }
 
-    public function clearBodyMassMeasurementDate(): void
-    {
-        $this->bodyMassMeasuredOn = null;
-    }
 
     public function getHeightCm(): ?string
     {

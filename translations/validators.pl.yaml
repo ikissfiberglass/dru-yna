@@ -15,6 +15,8 @@ validation:
         blank: Podaj hasło.
         min: 'Hasło musi mieć co najmniej {{ limit }} znaków.'
     profile:
+        body_mass_changed: Masa ciała została zmieniona w innej karcie. Odśwież profil i spróbuj ponownie.
+        reload: Odśwież profil i spróbuj ponownie.
         body_mass: Podaj dodatnią masę ciała, do 5 cyfr przed przecinkiem i 3 po przecinku.
         height: Podaj dodatni wzrost, do 5 cyfr przed przecinkiem i 2 po przecinku.
         goal_max: 'Cel profilu może mieć maksymalnie {{ limit }} znaków.'

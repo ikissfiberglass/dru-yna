@@ -22,7 +22,7 @@ final class ProfilePhotoStorage
     {
         $path = $this->path($user);
 
-        return is_file($path) ? $path : null;
+        return $path !== null && is_file($path) ? $path : null;
     }
 
     public function save(User $user, UploadedFile $file): void
@@ -62,11 +62,45 @@ final class ProfilePhotoStorage
             throw new \RuntimeException('Could not encode the profile photo.');
         }
 
-        $this->filesystem->dumpFile($this->path($user), $jpeg);
+        $path = $this->path($user);
+        if ($path === null) {
+            throw new \LogicException('The user account has no profile photo key.');
+        }
+
+        $this->filesystem->dumpFile($path, $jpeg);
     }
 
-    private function path(User $user): string
+    public function importLegacy(User $user): bool
     {
-        return $this->directory.'/'.$user->getId().'.jpg';
+        $target = $this->path($user);
+        if ($target === null || !str_starts_with((string) $user->getAvatarKey(), 'legacy_') || is_file($target)) {
+            return false;
+        }
+
+        $legacy = $this->directory.'/'.$user->getId().'.jpg';
+        if (!is_file($legacy)) {
+            return false;
+        }
+
+        // link() publishes the complete file and fails if an upload already created the target.
+        if (@link($legacy, $target)) {
+            return true;
+        }
+
+        clearstatcache(true, $target);
+        if (is_file($target)) {
+            return false;
+        }
+
+        throw new \RuntimeException(sprintf('Could not import the profile photo for account %d.', $user->getId()));
+    }
+
+    private function path(User $user): ?string
+    {
+        $key = $user->getAvatarKey();
+
+        return $key !== null && preg_match('/\A(?:legacy_)?[a-f0-9]{32}\z/', $key)
+            ? $this->directory.'/'.$key.'.jpg'
+            : null;
     }
 }

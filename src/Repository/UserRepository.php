@@ -22,6 +22,34 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         parent::__construct($registry, User::class);
     }
 
+    /** @param array{value: ?string, date: ?string}|null $expectedMass */
+    public function updateProfile(User $user, User $profile, ?array $expectedMass): bool
+    {
+        $update = $this->createQueryBuilder('u')
+            ->update()
+            ->set('u.username', ':username')
+            ->set('u.heightCm', ':height')
+            ->set('u.profileGoal', ':goal')
+            ->where('u.id = :id')
+            ->setParameter('id', $user->getId())
+            ->setParameter('username', $profile->getUsername())
+            ->setParameter('height', $profile->getHeightCm())
+            ->setParameter('goal', $profile->getProfileGoal());
+
+        if ($expectedMass !== null) {
+            $update
+                ->set('u.bodyMassKg', ':mass')
+                ->set('u.bodyMassMeasuredOn', 'NULL')
+                ->andWhere('u.bodyMassKg = :previousMass OR (u.bodyMassKg IS NULL AND :previousMass IS NULL)')
+                ->andWhere('u.bodyMassMeasuredOn = :previousDate OR (u.bodyMassMeasuredOn IS NULL AND :previousDate IS NULL)')
+                ->setParameter('mass', $profile->getBodyMassKg())
+                ->setParameter('previousMass', $expectedMass['value'])
+                ->setParameter('previousDate', $expectedMass['date']);
+        }
+
+        return $update->getQuery()->execute() === 1;
+    }
+
     public function recordBodyMass(User $user, string $value, \DateTimeImmutable $date): void
     {
         $this->createQueryBuilder('u')
@@ -35,6 +63,16 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->setParameter('id', $user->getId())
             ->getQuery()
             ->execute();
+    }
+
+    /** @return iterable<User> */
+    public function legacyAvatarOwners(): iterable
+    {
+        return $this->createQueryBuilder('u')
+            ->where('u.avatarKey LIKE :prefix')
+            ->setParameter('prefix', 'legacy_%')
+            ->getQuery()
+            ->toIterable();
     }
 
     /** Automatyczne podbijanie hasha, gdy zmieni się algorytm "auto". */

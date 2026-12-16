@@ -10,6 +10,7 @@ use App\Form\ChangePasswordFormType;
 use App\Form\ProfileFormType;
 use App\Form\ProfilePhotoFormType;
 use App\Profile\ProfilePhotoStorage;
+use App\Repository\UserRepository;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,6 +28,7 @@ final class ProfileController extends AbstractController
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly UserRepository $users,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly ProfilePhotoStorage $photos,
         private readonly TranslatorInterface $translator,
@@ -38,9 +40,10 @@ final class ProfileController extends AbstractController
     {
         // Form submissions must not change the e-mail in the security token before validation.
         $proposedUser = (clone $user)->setEmail(null);
-        $previousBodyMass = $user->getBodyMassKg();
         $forms = [
-            'details' => $this->createForm(ProfileFormType::class, $user),
+            'details' => $this->createForm(ProfileFormType::class, clone $user, [
+                'body_mass_snapshot' => $user->getBodyMassKg().'|'.$user->getBodyMassMeasuredOn()?->format('Y-m-d'),
+            ]),
             'photo' => $this->createForm(ProfilePhotoFormType::class),
             'email' => $this->createForm(ChangeEmailFormType::class, $proposedUser),
             'password' => $this->createForm(ChangePasswordFormType::class),
@@ -54,7 +57,7 @@ final class ProfileController extends AbstractController
 
             if ($form->isValid()) {
                 $message = match ($section) {
-                    'details' => $this->saveDetails($user, $previousBodyMass),
+                    'details' => $this->saveDetails($user, $form),
                     'photo' => $this->savePhoto($user, $form),
                     'email' => $this->saveEmail($user, $proposedUser, $form),
                     'password' => $this->savePassword($user, $form),
@@ -88,12 +91,26 @@ final class ProfileController extends AbstractController
         ], public: false, autoLastModified: false);
     }
 
-    private function saveDetails(User $user, ?string $previousBodyMass): string
+    private function saveDetails(User $user, FormInterface $form): ?string
     {
-        if ((float) $user->getBodyMassKg() !== (float) $previousBodyMass) {
-            $user->clearBodyMassMeasurementDate();
+        /** @var User $profile */
+        $profile = $form->getData();
+        [$originalMass, $originalDate] = explode('|', $form->get('bodyMassSnapshot')->getData(), 2);
+
+        // A weight left unchanged in the form must stay out of the database update.
+        $expectedMass = (float) $profile->getBodyMassKg() === (float) $originalMass
+            ? null
+            : ['value' => $originalMass === '' ? null : $originalMass, 'date' => $originalDate === '' ? null : $originalDate];
+
+        if (!$this->users->updateProfile($user, $profile, $expectedMass)) {
+            $form->get('bodyMassKg')->addError(new FormError(
+                $this->translator->trans('validation.profile.body_mass_changed', domain: 'validators'),
+            ));
+
+            return null;
         }
-        $this->entityManager->flush();
+
+        $this->entityManager->refresh($user);
 
         return 'profile.saved';
     }
