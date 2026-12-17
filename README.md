@@ -27,3 +27,15 @@ Uruchom import w tym samym środowisku aplikacji, z bazą SQLite i folderem zdj�
 ## Prywatność
 
 Publiczna strona informacji o prywatności i cookies znajduje się pod `/privacy`. Przed publicznym wdrożeniem ustaw `APP_PRIVACY_CONTROLLER` i `APP_PRIVACY_EMAIL` oraz uzupełnij informacje właściwe dla wdrożenia, w tym podstawy przetwarzania, odbiorców danych i okresy przechowywania. Tekst w repozytorium opisuje wersję demonstracyjną.
+
+## Powiadomienia push
+
+Ustaw w środowisku aplikacji APP_FIREBASE_WEB_CONFIG jako obiekt JSON z publiczną
+konfiguracją aplikacji Web w Firebase oraz APP_FIREBASE_VAPID_KEY jako publiczny
+klucz Web Push. Użytkownik może włączyć powiadomienia w zakładce Ustawienia.
+Firebase jest ładowany w przeglądarce po wyrażeniu zgody lub przy aktywnej rejestracji.
+
+Do wysłania powiadomienia z konsoli zainstaluj zależności przez npm ci i użyj Node.js 22.13 lub nowszego.
+Skonfiguruj Application Default Credentials dla projektu Firebase poza repozytorium.
+
+    node scripts/send-notification.mjs var/data_dev.db odbiorca@example.test "Tytuł" "Treść"

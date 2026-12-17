@@ -33,6 +33,7 @@ security:
         - { path: ^/register, roles: PUBLIC_ACCESS }
         - { path: ^/locale, roles: PUBLIC_ACCESS }
         - { path: ^/privacy$, roles: PUBLIC_ACCESS }
+        - { path: ^/notifications/worker$, roles: PUBLIC_ACCESS }
         - { path: ^/, roles: ROLE_USER }
 
 when@test:

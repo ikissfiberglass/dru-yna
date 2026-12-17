@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Panel{% endblock %}
+{% block title %}{{ 'nav.dashboard.panel'|trans }}{% endblock %}
 {% block head_scripts %}{% endblock %}
 {% block brand_href %}#panel{% endblock %}
 
@@ -10,11 +10,11 @@
 
 {% block body %}
 <main class="wrap">
-    <div class="row heading"><div><small id="today"></small><h1 tabindex="-1">Twój panel</h1></div><button id="add" class="primary">＋ Dodaj pomiar</button></div>
+    <div class="row heading"><div><small id="today"></small><h1 tabindex="-1">{{ 'dashboard.heading'|trans }}</h1></div><button id="add" class="primary">＋ {{ 'dashboard.add'|trans }}</button></div>
     <div id="metrics"></div>
     <div id="grid">
         <section id="plot" class="card">
-            <div class="row"><h2>Postępy</h2><select aria-label="Rodzaj pomiaru" id="metric"></select></div>
+            <div class="row"><h2>{{ 'dashboard.progress'|trans }}</h2><select aria-label="{{ 'dashboard.measurement_type'|trans }}" id="metric"></select></div>
             <div id="chart"></div>
         </section>
         <section id="goals" class="card">
@@ -45,9 +45,11 @@
             <div id="targets"></div>
         </section>
     </div>
-    <section class="card" id="history"><div class="row"><h2>Ostatnie pomiary</h2><a href="#pomiary" data-panel-link>Wszystkie →</a></div><div id="records"></div></section>
-    <section class="card" id="settings"><h2>Wygląd</h2><p>Wybierz motyw aplikacji na tym urządzeniu.</p><div class="choices"><button data-mode="light">Jasny</button><button data-mode="dark">Ciemny</button></div>
-        <h2 style="margin-top:22px">Język</h2><p>Wybierz język aplikacji.</p><div class="choices"><button type="button" data-locale="pl">Polski</button><button type="button" data-locale="en">English</button></div></section>
+    <section class="card" id="history"><div class="row"><h2>{{ 'dashboard.recent'|trans }}</h2><a href="#pomiary" data-panel-link>{{ 'dashboard.all'|trans }} →</a></div><div id="records"></div></section>
+    <section class="card" id="settings"><h2>{{ 'dashboard.appearance'|trans }}</h2><p>{{ 'dashboard.theme_hint'|trans }}</p><div class="choices"><button data-mode="light">{{ 'dashboard.light'|trans }}</button><button data-mode="dark">{{ 'dashboard.dark'|trans }}</button></div>
+        <h2 style="margin-top:22px">{{ 'dashboard.language'|trans }}</h2><p>{{ 'dashboard.language_hint'|trans }}</p><div class="choices"><button type="button" data-locale="pl">Polski</button><button type="button" data-locale="en">English</button></div>
+        {% include 'notifications/_settings.html.twig' %}
+    </section>
 </main>
 <dialog aria-labelledby="modalTitle">
     <form id="entry"
@@ -55,24 +57,15 @@
           data-mass-token="{{ csrf_token('dashboard_body_mass') }}"
           data-mass-value="{{ app.user.bodyMassKg }}"
           data-mass-date="{{ app.user.bodyMassMeasuredOn ? app.user.bodyMassMeasuredOn|date('Y-m-d', false) : '' }}">
-        <div class="row"><h2 id="modalTitle">Dodaj pomiar</h2><button type="button" id="close" aria-label="Zamknij">×</button></div>
+        <div class="row"><h2 id="modalTitle">{{ 'dashboard.add'|trans }}</h2><button type="button" id="close" aria-label="{{ 'dashboard.close'|trans }}">×</button></div>
         <label>{{ 'dashboard.category'|trans }}<select id="category" required></select></label>
         <label>{{ 'dashboard.measurement_type'|trans }}<select id="type" required></select></label>
-        <label>Data<input id="date" type="date" required></label>
-        <label>Wynik (<span id="unit"></span>)<input id="value" type="number" step="0.01" min="0.01" max="99999" inputmode="decimal" required></label>
+        <label>{{ 'dashboard.date'|trans }}<input id="date" type="date" required></label>
+        <label>{{ 'dashboard.value'|trans }} (<span id="unit"></span>)<input id="value" type="number" step="0.01" min="0.01" max="99999" inputmode="decimal" required></label>
         <p id="entry-error" class="alert err" role="alert" hidden></p>
-        <button class="primary" type="submit">Zapisz pomiar</button>
+        <button class="primary" type="submit">{{ 'dashboard.save_measurement'|trans }}</button>
     </form>
 </dialog>
 <div role="status" id="notice"></div>
 <script src="/js/wykresix.js"></script>
-<script>
-    (function(){
-        var cur=document.documentElement.lang;
-        document.querySelectorAll('[data-locale]').forEach(function(b){
-            b.setAttribute('aria-pressed',String(b.dataset.locale===cur));
-            b.onclick=function(){location.href='/locale/'+b.dataset.locale};
-        });
-    })();
-</script>
 {% endblock %}

@@ -28,7 +28,7 @@ function startUI(){
   d.setDate(d.getDate()-offset)
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
  }
- const date=s=>s.split('-').reverse().join('.')
+ const date=s=>s.split('-').reverse().join(label('.','/'))
  const num=n=>n.toLocaleString(label('pl-PL','en-GB'),{maximumFractionDigits:3})
  const rows=[]
  variables.forEach((v,i)=>{
@@ -56,7 +56,7 @@ function startUI(){
   })
   metric.append(group)
  }
- $('#today').textContent=new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})
+ $('#today').textContent=new Date().toLocaleDateString(label('pl-PL','en-GB'),{weekday:'long',day:'numeric',month:'long'})
  const items=i=>rows.filter(r=>r.i===i)
  const goalsEditor = $('#goals-editor')
  const initialPage = goalsEditor.dataset.submitted === 'true' ? 'cele' : 'panel'
@@ -73,8 +73,8 @@ function startUI(){
   const low=Math.min(...numbers), high=Math.max(...numbers)
   const points=numbers.map((n,k)=>[2+596*k/Math.max(1,data.length-1),high===low?85:150-130*(n-low)/(high-low)])
   const last=points.at(-1)
-  $('#chart').innerHTML=`<b>${num(numbers.at(-1))} ${v.unit}</b> <small> · ostatni wynik</small>
-  <svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="${v.name}, od ${num(numbers[0])} do ${num(numbers.at(-1))} ${v.unit}">
+  $('#chart').innerHTML=`<b>${num(numbers.at(-1))} ${v.unit}</b> <small> · ${label('ostatni wynik','latest result')}</small>
+  <svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="${v.name}, ${label('od','from')} ${num(numbers[0])} ${label('do','to')} ${num(numbers.at(-1))} ${v.unit}">
   <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#bafb70" stop-opacity=".35"/><stop offset="1" stop-color="#bafb70" stop-opacity="0"/></linearGradient></defs>
   <path d="M0 20H600M0 85H600M0 150H600" stroke="#416159" stroke-dasharray="4 6"/>
   <polygon points="2,170 ${points.join(' ')} ${last[0]},170" fill="url(#shade)"/>
@@ -104,7 +104,7 @@ function startUI(){
    const percent = Math.round(100 * Math.min(1, Math.max(0, (now - start) / (v.goal - start))))
    $('#targets').innerHTML+=`<div><div class="row"><strong>${v.name}</strong><b>${percent}%</b></div>
    <progress style="--tone:${v.color}" aria-label="${v.name}" max="100" value="${percent}"></progress>
-   <small>${num(now)} ${v.unit} · cel ${v.goal} ${v.unit}</small></div>`
+   <small>${num(now)} ${v.unit} · ${label('cel','goal')} ${num(v.goal)} ${v.unit}</small></div>`
   })
   $('#records').innerHTML=rows.slice(0,page==='panel'?4:rows.length).map(r=>`<div class="record"><span>${variables[r.i].name}</span><small>${date(r.date)}</small><b>${num(r.value)} ${variables[r.i].unit}</b></div>`).join('')
   chart()
@@ -232,7 +232,7 @@ function startUI(){
  function theme(mode,save=true){
   document.documentElement.dataset.theme=mode
   $('#theme').textContent=mode==='light'?'☾':'☀'
-  $('#theme').title=mode==='light'?'Włącz ciemny motyw':'Włącz jasny motyw'
+  $('#theme').title=mode==='light'?$('#theme').dataset.titleDark:$('#theme').dataset.titleLight
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
   if(save)try{localStorage.setItem('wykresix.theme',mode)}catch{}
  }
