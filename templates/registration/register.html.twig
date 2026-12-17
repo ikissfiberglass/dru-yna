@@ -3,12 +3,12 @@
 {% block title %}{{ 'auth.register.title'|trans }}{% endblock %}
 
 {% block body %}
-<main class="wrap auth">
-    <section class="card auth-card">
-        <h1>{{ 'auth.register.title'|trans }}</h1>
+    <main class="wrap auth">
+        <section class="card auth-card">
+            <h1>{{ 'auth.register.title'|trans }}</h1>
 
-        {# novalidate: komunikaty ma pokazywać walidacja backendu, nie HTML5 #}
-        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {# novalidate: komunikaty ma pokazywać walidacja backendu, nie HTML5 #}
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
             {{ form_errors(form) }}
 
             <div class="field">
@@ -44,9 +44,9 @@
 
             <button type="submit" class="primary">{{ 'auth.register.submit'|trans }}</button>
             {{ form_rest(form) }}
-        {{ form_end(form, {render_rest: false}) }}
+            {{ form_end(form, {render_rest: false}) }}
 
-        <p class="auth-alt">{{ 'auth.register.have_account'|trans }} <a href="{{ path('app_login') }}">{{ 'auth.register.login_link'|trans }}</a></p>
-    </section>
-</main>
+            <p class="auth-alt">{{ 'auth.register.have_account'|trans }} <a href="{{ path('app_login') }}">{{ 'auth.register.login_link'|trans }}</a></p>
+        </section>
+    </main>
 {% endblock %}

@@ -8,6 +8,7 @@ validation:
         blank: Podaj nazwę użytkownika.
         min: 'Nazwa użytkownika musi mieć co najmniej {{ limit }} znaki.'
         max: 'Nazwa użytkownika może mieć maksymalnie {{ limit }} znaków.'
+        unique: Ta nazwa użytkownika jest już zajęta.
     password:
         blank: Podaj hasło.
         min: 'Hasło musi mieć co najmniej {{ limit }} znaków.'

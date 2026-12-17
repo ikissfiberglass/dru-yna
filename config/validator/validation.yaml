@@ -1,8 +1,14 @@
-App\Entity\User:
+﻿App\Entity\User:
     constraints:
         - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
             fields: [email]
+            errorPath: email
             message: 'validation.email.unique'
+            groups: [register]
+        - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
+            fields: [login]
+            errorPath: login
+            message: 'validation.username.unique'
             groups: [register]
     properties:
         email:
@@ -16,13 +22,13 @@ App\Entity\User:
                 max: 180
                 maxMessage: 'validation.email.max'
                 groups: [register]
-        username:
+        login:
             - NotBlank:
                 message: 'validation.username.blank'
                 groups: [register]
             - Length:
                 min: 2
-                max: 60
+                max: 80
                 minMessage: 'validation.username.min'
                 maxMessage: 'validation.username.max'
                 groups: [register]

@@ -8,6 +8,7 @@ validation:
         blank: Enter a username.
         min: 'The username must be at least {{ limit }} characters long.'
         max: 'The username can be at most {{ limit }} characters long.'
+        unique: This username is already taken.
     password:
         blank: Enter a password.
         min: 'The password must be at least {{ limit }} characters long.'

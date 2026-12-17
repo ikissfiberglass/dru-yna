@@ -10,8 +10,9 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-#[ORM\Table(name: '`user`')]
-#[ORM\UniqueConstraint(name: 'UNIQ_USER_EMAIL', fields: ['email'])]
+#[ORM\Table(name: 'app_user')]
+#[ORM\UniqueConstraint(name: 'UNIQ_88BDF3E9E7927C74', fields: ['email'])]
+#[ORM\UniqueConstraint(name: 'UNIQ_88BDF3E9AA08CB10', fields: ['login'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -19,23 +20,54 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?int $id = null;
 
+    #[ORM\Column(length: 80)]
+    private ?string $login = null;
+
     #[ORM\Column(length: 180)]
     private ?string $email = null;
 
-    #[ORM\Column(length: 60)]
-    private ?string $username = null;
+    #[ORM\Column(name: 'display_name', length: 120)]
+    private ?string $displayName = null;
+
+    #[ORM\Column(name: 'password_hash', nullable: true)]
+    private ?string $password = null;
 
     /** @var list<string> */
     #[ORM\Column(type: 'json')]
     private array $roles = [];
 
-    /** Zahaszowane hasło */
-    #[ORM\Column]
-    private ?string $password = null;
+    #[ORM\Column(name: 'session_version')]
+    private int $sessionVersion = 1;
 
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getLogin(): ?string
+    {
+        return $this->login;
+    }
+
+    public function setLogin(?string $login): static
+    {
+        $this->login = $login === null ? null : trim($login);
+
+        if ($this->displayName === null && $this->login !== null && $this->login !== '') {
+            $this->displayName = $this->login;
+        }
+
+        return $this;
+    }
+
+    public function getUsername(): ?string
+    {
+        return $this->getLogin();
+    }
+
+    public function setUsername(?string $username): static
+    {
+        return $this->setLogin($username);
     }
 
     public function getEmail(): ?string
@@ -45,21 +77,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function setEmail(?string $email): static
     {
-        // E-mail jest loginem, więc normalizujemy go (wielkość liter, spacje),
-        // dzięki czemu nie da się założyć dwóch kont na "A@x.pl" i "a@x.pl".
         $this->email = $email === null ? null : mb_strtolower(trim($email));
 
         return $this;
     }
 
-    public function getUsername(): ?string
+    public function getDisplayName(): ?string
     {
-        return $this->username;
+        return $this->displayName;
     }
 
-    public function setUsername(?string $username): static
+    public function setDisplayName(?string $displayName): static
     {
-        $this->username = $username === null ? null : trim($username);
+        $this->displayName = $displayName === null ? null : trim($displayName);
 
         return $this;
     }
@@ -69,6 +99,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return (string) $this->email;
     }
 
+    /** @return list<string> */
     public function getRoles(): array
     {
         $roles = $this->roles;
@@ -90,9 +121,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->password;
     }
 
-    public function setPassword(string $password): static
+    public function setPassword(?string $password): static
     {
         $this->password = $password;
+
+        return $this;
+    }
+
+    public function getSessionVersion(): int
+    {
+        return $this->sessionVersion;
+    }
+
+    public function setSessionVersion(int $sessionVersion): static
+    {
+        $this->sessionVersion = $sessionVersion;
 
         return $this;
     }
