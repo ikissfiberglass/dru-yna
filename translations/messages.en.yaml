@@ -113,3 +113,28 @@ privacy:
         theme: When you change the theme, your browser remembers the light or dark setting until you clear the site's data.
         scope: The demo uses browser storage to support sessions and remember selected preferences.
         controls: You can remove Wykresix site data or block cookies in your browser settings. Clearing site data removes saved preferences. Blocking the session cookie may prevent sign-in.
+
+variable.title: "Measurement variables"
+variable.new: "Add a variable"
+variable.edit: "Edit variable"
+variable.delete: "Delete"
+variable.empty: "You have no variables yet."
+variable.save: "Save"
+variable.name: "Name"
+variable.unit: "Unit (e.g. kg)"
+variable.kind: "Measurement type"
+variable.number: "Number"
+variable.duration: "Duration"
+variable.count: "Count"
+friend.title: "Friends"
+friend.username: "Username"
+friend.search: "Search"
+friend.results: "Search results"
+friend.invite: "Send invitation"
+friend.accept: "Accept"
+friend.no_results: "No matching users."
+friend.relationships: "Friends and invitations"
+friend.empty: "You have no friends or invitations yet."
+friend.status.pending: "Pending invitation"
+friend.status.accepted: "Friend"
+friend.status.declined: "Invitation declined"

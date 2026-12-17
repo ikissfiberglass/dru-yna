@@ -4,4 +4,6 @@
             {{ ('nav.dashboard.' ~ section)|trans }}
         </a>
     {% endfor %}
+    <a href="{{ path('app_variables') }}">{{ 'variable.title'|trans }}</a>
+    <a href="{{ path('app_friends') }}">{{ 'friend.title'|trans }}</a>
 </nav>

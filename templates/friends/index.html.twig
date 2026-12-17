@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'friend.title'|trans }}{% endblock %}
+{% block body %}
+<main class="wrap tracker-page">
+    <h1>{{ 'friend.title'|trans }}</h1>
+    <form method="get" action="{{ path('app_friends') }}" class="tracker-form">
+        <label for="friend-query">{{ 'friend.username'|trans }}</label>
+        <input id="friend-query" name="q" value="{{ query }}" maxlength="60" required>
+        <button type="submit" class="btn">{{ 'friend.search'|trans }}</button>
+    </form>
+    {% if query is not empty %}
+        <h2>{{ 'friend.results'|trans }}</h2>
+        <ul class="tracker-list">
+            {% for user in results %}
+                <li>
+                    {{ user.username }}
+                    <form method="post" action="{{ path('app_friend_invite', {id: user.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('invite-friend-' ~ user.id) }}">
+                        <button type="submit" class="btn">{{ 'friend.invite'|trans }}</button>
+                    </form>
+                </li>
+            {% else %}
+                <li>{{ 'friend.no_results'|trans }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <h2>{{ 'friend.relationships'|trans }}</h2>
+    <ul class="tracker-list">
+        {% for relationship in relationships %}
+            {% set incoming = relationship.recipient.id == app.user.id %}
+            {% set other = incoming ? relationship.requester : relationship.recipient %}
+            <li>
+                {{ other.username }} · {{ ('friend.status.' ~ relationship.status.value)|trans }}
+                {% if incoming and relationship.status.value == 'pending' %}
+                    <form method="post" action="{{ path('app_friend_accept', {id: relationship.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('accept-friend-' ~ relationship.id) }}">
+                        <button type="submit" class="btn">{{ 'friend.accept'|trans }}</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% else %}
+            <li>{{ 'friend.empty'|trans }}</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

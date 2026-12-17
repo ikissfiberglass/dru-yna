@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'variable.title'|trans }}{% endblock %}
+{% block body %}
+<main class="wrap tracker-page">
+    <h1>{{ 'variable.title'|trans }}</h1>
+    <p><a href="{{ path('app_variable_new') }}">{{ 'variable.new'|trans }}</a></p>
+    <ul class="tracker-list">
+        {% for variable in variables %}
+            <li>
+                <span>{{ variable.name }} ({{ variable.unit.symbol }}) · {{ ('variable.' ~ variable.kind)|trans }}</span>
+                <a href="{{ path('app_variable_edit', {id: variable.id}) }}">{{ 'variable.edit'|trans }}</a>
+                <form method="post" action="{{ path('app_variable_delete', {id: variable.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete-variable-' ~ variable.id) }}">
+                    <button type="submit" class="btn">{{ 'variable.delete'|trans }}</button>
+                </form>
+            </li>
+        {% else %}
+            <li>{{ 'variable.empty'|trans }}</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

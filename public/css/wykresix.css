@@ -90,3 +90,17 @@ input,form select,form .primary{display:block;width:100%;margin-top:6px}
 .goals-form .primary { width: auto; }
 .goal-measurements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px 16px; }
 .goal-measurements .field { margin: 0; }
+
+.tracker-page { padding-block: 24px; }
+.tracker-form { max-width: 28rem; }
+.tracker-form > button, .tracker-form #form > div { margin-block: 12px; }
+.tracker-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+.tracker-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}

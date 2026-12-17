@@ -113,3 +113,28 @@ privacy:
         theme: Po zmianie motywu przeglądarka pamięta wybór jasnego lub ciemnego wyglądu do czasu wyczyszczenia danych witryny.
         scope: Wersja demonstracyjna używa pamięci przeglądarki do obsługi sesji i zapamiętywania wybranych ustawień.
         controls: Możesz usunąć dane Wykresix lub zablokować pliki cookies w ustawieniach przeglądarki. Usunięcie danych witryny usuwa zapisane preferencje. Zablokowanie ciasteczka sesji może uniemożliwić logowanie.
+
+variable.title: "Zmienne pomiarowe"
+variable.new: "Dodaj zmienną"
+variable.edit: "Edytuj zmienną"
+variable.delete: "Usuń"
+variable.empty: "Nie masz jeszcze zmiennych."
+variable.save: "Zapisz"
+variable.name: "Nazwa"
+variable.unit: "Jednostka (np. kg)"
+variable.kind: "Typ pomiaru"
+variable.number: "Liczba"
+variable.duration: "Czas trwania"
+variable.count: "Licznik"
+friend.title: "Znajomi"
+friend.username: "Nazwa użytkownika"
+friend.search: "Szukaj"
+friend.results: "Wyniki wyszukiwania"
+friend.invite: "Wyślij zaproszenie"
+friend.accept: "Zaakceptuj"
+friend.no_results: "Brak pasujących użytkowników."
+friend.relationships: "Znajomi i zaproszenia"
+friend.empty: "Nie masz jeszcze znajomych ani zaproszeń."
+friend.status.pending: "Zaproszenie oczekuje"
+friend.status.accepted: "Znajomy"
+friend.status.declined: "Zaproszenie odrzucone"
