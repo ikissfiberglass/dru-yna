@@ -138,3 +138,7 @@ friend.empty: "Nie masz jeszcze znajomych ani zaproszeń."
 friend.status.pending: "Zaproszenie oczekuje"
 friend.status.accepted: "Znajomy"
 friend.status.declined: "Zaproszenie odrzucone"
+
+variable.delete_title: "Usuń zmienną"
+variable.delete_prompt: "Czy na pewno chcesz usunąć zmienną „%name%”?"
+variable.cancel: "Anuluj"

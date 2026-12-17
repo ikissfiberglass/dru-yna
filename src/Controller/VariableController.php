@@ -77,6 +77,14 @@ final class VariableController extends AbstractController
         ]);
     }
 
+    #[Route('/variables/{id}/delete', name: 'app_variable_confirm_delete', methods: ['GET'])]
+    public function confirmDelete(int $id, #[CurrentUser] User $user, EntityManagerInterface $em): Response
+    {
+        return $this->render('variables/confirm_delete.html.twig', [
+            'variable' => $this->findOwned($em, $user, $id),
+        ]);
+    }
+
     #[Route('/variables/{id}/delete', name: 'app_variable_delete', methods: ['POST'])]
     public function delete(int $id, Request $request, #[CurrentUser] User $user, EntityManagerInterface $em): Response
     {

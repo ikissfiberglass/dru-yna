@@ -138,3 +138,7 @@ friend.empty: "You have no friends or invitations yet."
 friend.status.pending: "Pending invitation"
 friend.status.accepted: "Friend"
 friend.status.declined: "Invitation declined"
+
+variable.delete_title: "Delete variable"
+variable.delete_prompt: "Are you sure you want to delete “%name%”?"
+variable.cancel: "Cancel"
