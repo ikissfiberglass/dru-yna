@@ -31,6 +31,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 180, nullable: true)]
     private ?string $usernameKey = null;
 
+    #[ORM\Column(length: 120, nullable: true)]
+    private ?string $displayName = null;
+
+    #[ORM\Column(length: 255, unique: true, nullable: true)]
+    private ?string $googleSubject = null;
+
+    #[ORM\Column(options: ['default' => 1])]
+    private int $sessionVersion = 1;
+
+    #[ORM\Column(length: 4096, unique: true, nullable: true)]
+    private ?string $notificationToken = null;
+
     #[ORM\Column(type: 'decimal', precision: 8, scale: 3, nullable: true)]
     private ?string $bodyMassKg = null;
 
@@ -92,6 +104,40 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->username = $username === null ? null : trim($username);
         $this->usernameKey = $this->username === null ? null : self::normalizeUsername($this->username);
+
+        return $this;
+    }
+
+    public function getLogin(): ?string
+    {
+        return $this->getUsername();
+    }
+
+    public function setLogin(?string $login): static
+    {
+        return $this->setUsername($login);
+    }
+
+    public function getDisplayName(): ?string
+    {
+        return $this->displayName ?? $this->username;
+    }
+
+    public function setDisplayName(?string $displayName): static
+    {
+        $this->displayName = $displayName === null ? null : trim($displayName);
+
+        return $this;
+    }
+
+    public function getSessionVersion(): int
+    {
+        return $this->sessionVersion;
+    }
+
+    public function setSessionVersion(int $sessionVersion): static
+    {
+        $this->sessionVersion = $sessionVersion;
 
         return $this;
     }

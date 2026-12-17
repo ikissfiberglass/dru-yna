@@ -1,0 +1,24 @@
+<div class="notification-settings">
+    <h2>{{ 'notifications.title'|trans }}</h2>
+    {% if firebase.enabled or pushActive %}
+        <div data-push-settings
+             data-config="{{ firebase.web|json_encode|e('html_attr') }}"
+             data-vapid="{{ firebase.vapidKey }}"
+             data-url="{{ path('app_notification_token') }}"
+             data-worker="{{ path('app_notification_worker') }}"
+             data-csrf="{{ csrf_token('save_notification_token') }}"
+             data-active="{{ pushActive ? 'true' : 'false' }}"
+             data-enabled="{{ 'notifications.enabled'|trans }}"
+             data-disabled="{{ 'notifications.disabled'|trans }}"
+             data-denied="{{ 'notifications.denied'|trans }}"
+             data-unsupported="{{ 'notifications.unsupported'|trans }}"
+             data-failed="{{ 'notifications.failed'|trans }}">
+            <p role="status">{{ (pushActive ? 'notifications.enabled' : 'notifications.disabled')|trans }}</p>
+            <button type="button" data-push-enable{% if pushActive or not firebase.enabled %} hidden{% endif %}>{{ 'notifications.enable'|trans }}</button>
+            <button type="button" data-push-disable{% if not pushActive %} hidden{% endif %}>{{ 'notifications.disable'|trans }}</button>
+        </div>
+        <script type="module" src="/js/notifications.js"></script>
+    {% else %}
+        <p>{{ 'notifications.unconfigured'|trans }}</p>
+    {% endif %}
+</div>

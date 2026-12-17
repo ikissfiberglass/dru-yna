@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/wykresix.css">
     <link rel="stylesheet" href="/css/auth.css">
     {% block page_styles %}{% endblock %}
+    <script defer src="/js/locale.js"></script>
     {% block head_scripts %}<script src="/js/auth.js"></script>{% endblock %}
 </head>
 <body>
@@ -21,7 +22,7 @@
         <div class="header-actions">
             <div class="lang" role="group" aria-label="{{ 'nav.language'|trans }}">
                 {% for code in ['pl', 'en'] %}
-                    <a href="{{ path('app_locale', {locale: code}) }}" lang="{{ code }}" hreflang="{{ code }}"{% if app.request.locale == code %} aria-current="true"{% endif %}>{{ code|upper }}</a>
+                    <a href="{{ path('app_locale', {locale: code}) }}" data-locale-link="{{ code }}" lang="{{ code }}" hreflang="{{ code }}"{% if app.request.locale == code %} aria-current="true"{% endif %}>{{ code|upper }}</a>
                 {% endfor %}
             </div>
             <button id="theme" type="button" aria-label="{{ 'theme.toggle'|trans }}"

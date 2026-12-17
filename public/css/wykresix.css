@@ -104,3 +104,4 @@ input,form select,form .primary{display:block;width:100%;margin-top:6px}
   border: 1px solid var(--line);
   border-radius: 12px;
 }
+.notification-settings { margin-top: 22px; }

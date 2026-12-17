@@ -71,6 +71,21 @@ profile:
         save: Zmień hasło
         saved: Hasło zostało zmienione.
 dashboard:
+    heading: Twój panel
+    add: Dodaj pomiar
+    progress: Postępy
+    recent: Ostatnie pomiary
+    all: Wszystkie
+    appearance: Wygląd
+    theme_hint: Wybierz motyw aplikacji na tym urządzeniu.
+    light: Jasny
+    dark: Ciemny
+    language: Język
+    language_hint: Wybierz język aplikacji.
+    close: Zamknij
+    date: Data
+    value: Wynik
+    save_measurement: Zapisz pomiar
     category: Kategoria
     measurement_type: Rodzaj pomiaru
     demo: Wykresix · Wersja demonstracyjna · Pomiary próbne są tymczasowe
@@ -104,6 +119,7 @@ privacy:
         rights: Na warunkach określonych w RODO możesz m.in. uzyskać dostęp do danych, sprostować je, żądać ich usunięcia lub ograniczenia przetwarzania oraz złożyć skargę do właściwego organu nadzorczego. Nazwę użytkownika, e-mail i dane profilu możesz zmienić w ustawieniach konta.
         gdpr: RODO · prawa osób i informacje o przetwarzaniu
     cookies:
+        notifications: Po włączeniu opcjonalnych powiadomień Firebase Cloud Messaging wykorzystuje pamięć przeglądarki do rejestracji urządzenia. Aplikacja zapisuje identyfikator rejestracji na serwerze. Powiadomienia możesz wyłączyć w ustawieniach aplikacji i przeglądarki.
         title: Cookies i pamięć przeglądarki
         session_label: ciasteczko sesji
         session: Domyślny identyfikator sesji podtrzymuje logowanie i obsługuje zabezpieczenia formularzy. Jest przechowywany przez sesję przeglądarki.
@@ -142,3 +158,14 @@ friend.status.declined: "Zaproszenie odrzucone"
 variable.delete_title: "Usuń zmienną"
 variable.delete_prompt: "Czy na pewno chcesz usunąć zmienną „%name%”?"
 variable.cancel: "Anuluj"
+notifications:
+    title: Powiadomienia
+    enable: Włącz powiadomienia
+    disable: Wyłącz powiadomienia
+    enabled: Powiadomienia są włączone na tym urządzeniu.
+    disabled: Powiadomienia są wyłączone na tym urządzeniu.
+    denied: Przeglądarka nie zezwoliła na powiadomienia.
+    unsupported: Ta przeglądarka nie obsługuje powiadomień w tym środowisku.
+    failed: Nie udało się zmienić ustawień powiadomień. Spróbuj ponownie.
+    unconfigured: Powiadomienia wymagają konfiguracji Firebase przez administratora.
+    in_use: To urządzenie jest już przypisane do innego konta.

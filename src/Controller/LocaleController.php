@@ -24,6 +24,11 @@ final class LocaleController extends AbstractController
             $target = $referer;
         }
 
+        $fragment = $request->query->getString('fragment');
+        if (preg_match('/\A[a-zA-Z0-9_-]{1,60}\z/', $fragment)) {
+            $target .= '#'.$fragment;
+        }
+
         $response = new RedirectResponse($target);
         $response->headers->setCookie(Cookie::create(
             LocaleSubscriber::COOKIE,

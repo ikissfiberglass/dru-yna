@@ -71,6 +71,21 @@ profile:
         save: Change password
         saved: Your password has been changed.
 dashboard:
+    heading: Your dashboard
+    add: Add measurement
+    progress: Progress
+    recent: Recent measurements
+    all: View all
+    appearance: Appearance
+    theme_hint: Choose a theme for this device.
+    light: Light
+    dark: Dark
+    language: Language
+    language_hint: Choose the app language.
+    close: Close
+    date: Date
+    value: Result
+    save_measurement: Save measurement
     category: Category
     measurement_type: Measurement type
     demo: Wykresix · Demo · Sample entries are temporary
@@ -104,6 +119,7 @@ privacy:
         rights: Under the conditions set out in the GDPR, you can access or correct your data, request erasure or restriction of processing, and lodge a complaint with the relevant supervisory authority. You can edit your username, e-mail address and profile details in your account settings.
         gdpr: GDPR · data rights and processing information
     cookies:
+        notifications: If you enable optional notifications, Firebase Cloud Messaging uses browser storage to register the device. The app stores the registration identifier on its server. You can turn off notifications in app and browser settings.
         title: Cookies and browser storage
         session_label: session cookie
         session: The default session identifier keeps you signed in and supports form protections. It is stored for the browser session.
@@ -142,3 +158,14 @@ friend.status.declined: "Invitation declined"
 variable.delete_title: "Delete variable"
 variable.delete_prompt: "Are you sure you want to delete “%name%”?"
 variable.cancel: "Cancel"
+notifications:
+    title: Notifications
+    enable: Enable notifications
+    disable: Disable notifications
+    enabled: Notifications are enabled on this device.
+    disabled: Notifications are disabled on this device.
+    denied: The browser did not grant notification permission.
+    unsupported: This browser does not support notifications in this environment.
+    failed: Could not change your notification settings. Try again.
+    unconfigured: Your administrator needs to configure Firebase to enable notifications.
+    in_use: This device is already registered to another account.
