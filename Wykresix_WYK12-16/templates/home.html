@@ -23,7 +23,8 @@
 <section id="goals" class="card"><div class="row"><h2>Twoje cele</h2><a href="#cele">Szczegóły →</a></div><div id="targets"></div></section>
 </div>
 <section class="card" id="history"><div class="row"><h2>Ostatnie pomiary</h2><a href="#pomiary">Wszystkie →</a></div><div id="records"></div></section>
-<section class="card" id="settings"><h2>Wygląd</h2><p>Wybierz motyw aplikacji na tym urządzeniu.</p><div class="choices"><button data-mode="light">Jasny</button><button data-mode="dark">Ciemny</button></div></section>
+<section class="card" id="settings"><h2>Wygląd</h2><p>Wybierz motyw aplikacji na tym urządzeniu.</p><div class="choices"><button data-mode="light">Jasny</button><button data-mode="dark">Ciemny</button></div>
+<h2 style="margin-top:22px">Powiadomienia</h2><p>Otrzymuj powiadomienia o nowych wydarzeniach w aplikacji.</p><button type="button" id="notificationsButton">Włącz powiadomienia</button></section>
 <footer>Wykresix · Wersja demonstracyjna · Wpisy są tymczasowe</footer>
 </main>
 <dialog aria-labelledby="modalTitle">
@@ -37,5 +38,9 @@
 </dialog>
 <div role="status" id="notice"></div>
 <script src="js/wykresix.js"></script>
+<script type="module">
+    import { enableNotifications } from './js/firebase.js';
+    document.getElementById('notificationsButton')?.addEventListener('click', enableNotifications);
+</script>
 </body></html>
 

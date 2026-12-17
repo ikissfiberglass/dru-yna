@@ -33,6 +33,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\Column(length: 4096, nullable: true)]
+    private ?string $notificationToken = null;
+
+    public function getNotificationToken(): ?string
+    {
+        return $this->notificationToken;
+    }
+
+    public function setNotificationToken(?string $token): static
+    {
+        $this->notificationToken = $token;
+
+        return $this;
+    }
+
     public function getId(): ?int
     {
         return $this->id;
