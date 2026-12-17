@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% set heading = editing ? 'variable.edit' : 'variable.new' %}
+{% block title %}{{ heading|trans }}{% endblock %}
+{% block body %}
+<main class="wrap tracker-page">
+    <h1>{{ heading|trans }}</h1>
+    <p><a href="{{ path('app_variables') }}">{{ 'variable.title'|trans }}</a></p>
+    {{ form_start(form, {attr: {class: 'tracker-form'}}) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn">{{ 'variable.save'|trans }}</button>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

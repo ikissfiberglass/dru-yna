@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'profile.title'|trans }}{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="/css/profile.css">{% endblock %}
+
+{% block body %}
+<main class="wrap profile-page">
+    <div class="profile-heading">
+        <h1>{{ 'profile.title'|trans }}</h1>
+        <a class="profile-back" href="{{ path('app_home') }}"><span aria-hidden="true">←</span> {{ 'profile.back'|trans }}</a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <p class="alert ok" role="status">{{ message|trans }}</p>
+    {% endfor %}
+
+    <div class="profile-grid">
+        <section class="card profile-card" aria-labelledby="profile-details">
+            <h2 id="profile-details">{{ 'profile.details'|trans }}</h2>
+            {{ form_start(details, {attr: {novalidate: 'novalidate'}}) }}
+                {{ form_errors(details) }}
+                {{ form_row(details.username, {row_attr: {class: 'field'}}) }}
+                <div class="profile-measurements">
+                    {{ form_row(details.bodyMassKg, {row_attr: {class: 'field'}}) }}
+                    {{ form_row(details.heightCm, {row_attr: {class: 'field'}}) }}
+                </div>
+                <p class="profile-goals-link">
+                    <a href="{{ path('app_home', {_fragment: 'cele'}) }}">{{ 'profile.edit_in_goals'|trans }}</a>
+                </p>
+                {{ form_row(details.profileGoal, {row_attr: {class: 'field'}}) }}
+                <button type="submit" class="primary">{{ 'profile.save'|trans }}</button>
+            {{ form_end(details) }}
+        </section>
+
+        <section class="card profile-card" aria-labelledby="profile-photo">
+            <h2 id="profile-photo">{{ 'profile.photo.title'|trans }}</h2>
+            <div class="profile-photo-preview">{% include 'profile/_avatar.html.twig' %}</div>
+            {{ form_start(photo, {attr: {novalidate: 'novalidate'}}) }}
+                {{ form_errors(photo) }}
+                {{ form_row(photo.photo, {row_attr: {class: 'field'}}) }}
+                <button type="submit" class="profile-secondary">{{ 'profile.photo.save'|trans }}</button>
+            {{ form_end(photo) }}
+        </section>
+
+        <section class="card profile-card profile-security" aria-labelledby="profile-security">
+            <h2 id="profile-security">{{ 'profile.security'|trans }}</h2>
+            <div class="profile-security-grid">
+                <div>
+                    <h3>{{ 'profile.email.title'|trans }}</h3>
+                    <p class="profile-current-email">{{ 'profile.email.current'|trans }} <strong>{{ app.user.email }}</strong></p>
+                    {{ form_start(email, {attr: {novalidate: 'novalidate'}}) }}
+                        {{ form_errors(email) }}
+                        {{ form_row(email.email, {row_attr: {class: 'field'}}) }}
+                        {% include 'profile/_password_field.html.twig' with {field: email.currentPassword} only %}
+                        <button type="submit" class="profile-secondary">{{ 'profile.email.save'|trans }}</button>
+                    {{ form_end(email) }}
+                </div>
+                <div>
+                    <h3>{{ 'profile.password.title'|trans }}</h3>
+                    {{ form_start(password, {attr: {novalidate: 'novalidate'}}) }}
+                        {{ form_errors(password) }}
+                        {% include 'profile/_password_field.html.twig' with {field: password.currentPassword} only %}
+                        {% include 'profile/_password_field.html.twig' with {field: password.newPassword.first} only %}
+                        {% include 'profile/_password_field.html.twig' with {field: password.newPassword.second} only %}
+                        {{ form_errors(password.newPassword) }}
+                        <button type="submit" class="profile-secondary">{{ 'profile.password.save'|trans }}</button>
+                    {{ form_end(password) }}
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

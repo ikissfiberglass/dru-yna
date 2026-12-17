@@ -1,0 +1,58 @@
+App\Entity\User:
+    constraints:
+        - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
+            fields: [email]
+            message: 'validation.email.unique'
+            groups: [register]
+        - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
+            fields: [usernameKey, id]
+            ignoreNull: [usernameKey]
+            repositoryMethod: findConflictingUsername
+            errorPath: username
+            message: 'validation.username.unique'
+            groups: [profile]
+    properties:
+        email:
+            - NotBlank:
+                message: 'validation.email.blank'
+                groups: [register, email_change]
+            - Email:
+                message: 'validation.email.invalid'
+                groups: [register, email_change]
+            - Length:
+                max: 180
+                maxMessage: 'validation.email.max'
+                groups: [register, email_change]
+        username:
+            - NotBlank:
+                message: 'validation.username.blank'
+                groups: [profile]
+            - Length:
+                min: 2
+                max: 60
+                minMessage: 'validation.username.min'
+                maxMessage: 'validation.username.max'
+                groups: [profile]
+        bodyMassKg:
+            - Sequentially:
+                groups: [profile]
+                constraints:
+                    - Regex:
+                        pattern: '/\A[0-9]{1,5}(?:\.[0-9]{1,3})?\z/'
+                        message: 'validation.profile.body_mass'
+                    - Positive:
+                        message: 'validation.profile.body_mass'
+        heightCm:
+            - Sequentially:
+                groups: [profile]
+                constraints:
+                    - Regex:
+                        pattern: '/\A[0-9]{1,5}(?:\.[0-9]{1,2})?\z/'
+                        message: 'validation.profile.height'
+                    - Positive:
+                        message: 'validation.profile.height'
+        profileGoal:
+            - Length:
+                max: 24
+                maxMessage: 'validation.profile.goal_max'
+                groups: [profile]

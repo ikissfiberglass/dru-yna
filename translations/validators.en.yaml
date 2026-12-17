@@ -1,0 +1,27 @@
+validation:
+    email:
+        blank: Enter your e-mail address.
+        invalid: Enter a valid e-mail address.
+        max: 'The e-mail can be at most {{ limit }} characters long.'
+        unique: An account with this e-mail address already exists.
+    username:
+        unique: This username is already taken.
+        blank: Enter a username.
+        min: 'The username must be at least {{ limit }} characters long.'
+        max: 'The username can be at most {{ limit }} characters long.'
+    password:
+        same: Your new password must differ from your current password.
+        mismatch: Passwords must match.
+        current_invalid: The current password is incorrect.
+        blank: Enter a password.
+        min: 'The password must be at least {{ limit }} characters long.'
+    profile:
+        details_changed: These details changed in another tab. Refresh the page and try again.
+        reload: Refresh the page and try again.
+        body_mass: Enter a positive body weight with up to 5 digits before the decimal separator and 3 after it.
+        height: Enter a positive height with up to 5 digits before the decimal separator and 2 after it.
+        goal_max: 'The profile goal can be at most {{ limit }} characters long.'
+    photo:
+        blank: Choose a photo.
+        size: The photo must be 2 MB or smaller.
+        invalid: Choose a valid JPG, PNG or WebP image up to 12 megapixels.

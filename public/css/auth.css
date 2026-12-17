@@ -1,0 +1,35 @@
+:root{--err:#b3261e;--ok:#1d6b3a}
+:root[data-theme=dark]{--err:#ff9a90;--ok:#9be7b0}
+.auth{display:grid;place-items:center;padding:32px 0}
+.auth-card{width:min(100%,440px)}
+.auth-card h1{margin-bottom:8px}
+.field{margin:16px 0}
+.field label{margin:0}
+.field input{margin-top:6px}
+.pass{display:flex;gap:8px;align-items:stretch;margin-top:6px}
+.pass input{margin:0;flex:1;min-width:0}
+.pass .toggle{width:auto;min-width:76px;padding:0 12px;font-size:14px}
+.field ul{list-style:none;margin:6px 0 0;padding:0;color:var(--err);font-size:14px}
+.field:has(ul) input{border-color:var(--err)}
+.auth-card form>ul{list-style:none;padding:0;color:var(--err)}
+.alert{padding:10px 14px;border-radius:12px;border:1px solid currentColor;font-size:14px;margin:14px 0}
+.alert.err{color:var(--err)}
+.alert.ok{color:var(--ok)}
+.auth-card .primary{margin-top:20px}
+.auth-alt{margin:20px 0 0;text-align:center;font-size:14px}
+.lang{display:flex;gap:2px;margin-left:auto;margin-right:8px}
+.lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;color:var(--muted)}
+.lang a:hover,.lang a[aria-current]{background:var(--soft);color:var(--link)}
+.profile-fields{margin:24px 0 0;padding:0;border:0;border-top:1px solid var(--soft);min-width:0}
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.profile-link{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--link)}
+.profile-link:hover,.profile-link[aria-current=page]{border-color:currentColor}
+.profile-avatar{position:relative;width:24px;height:24px}
+.profile-avatar::before,.profile-avatar::after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:currentColor}
+.profile-avatar::before{top:3px;width:8px;height:8px;border-radius:50%}
+.profile-avatar::after{bottom:3px;width:17px;height:8px;border-radius:9px 9px 4px 4px}
+.profile-link{overflow:hidden}
+.profile-avatar--photo{display:block;width:100%;height:100%}
+.profile-avatar--photo::before,.profile-avatar--photo::after{display:none}
+.profile-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.registration-privacy { margin: 18px 0 0; }

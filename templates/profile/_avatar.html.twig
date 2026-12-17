@@ -1,0 +1,4 @@
+{% set hasPhoto = has_profile_photo(app.user) %}
+<span class="profile-avatar{% if hasPhoto %} profile-avatar--photo{% endif %}" aria-hidden="true">
+    {% if hasPhoto %}<img src="{{ path('app_profile_photo') }}" alt="">{% endif %}
+</span>

@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'auth.register.title'|trans }}{% endblock %}
+
+{% block body %}
+<main class="wrap auth">
+    <section class="card auth-card">
+        <h1>{{ 'auth.register.title'|trans }}</h1>
+
+        {# novalidate: komunikaty ma pokazywać walidacja backendu, nie HTML5 #}
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_errors(form) }}
+
+            <div class="field">
+                {{ form_label(form.email) }}
+                {{ form_widget(form.email) }}
+                {{ form_errors(form.email) }}
+            </div>
+
+            <div class="field">
+                {{ form_label(form.username) }}
+                {{ form_widget(form.username) }}
+                {{ form_errors(form.username) }}
+            </div>
+
+            <div class="field">
+                {{ form_label(form.plainPassword.first) }}
+                <span class="pass">
+                    {{ form_widget(form.plainPassword.first) }}
+                    {% include '_password_toggle.html.twig' with {target: form.plainPassword.first.vars.id} only %}
+                </span>
+                {{ form_errors(form.plainPassword.first) }}
+                {{ form_errors(form.plainPassword) }}
+            </div>
+
+            <div class="field">
+                {{ form_label(form.plainPassword.second) }}
+                <span class="pass">
+                    {{ form_widget(form.plainPassword.second) }}
+                    {% include '_password_toggle.html.twig' with {target: form.plainPassword.second.vars.id} only %}
+                </span>
+                {{ form_errors(form.plainPassword.second) }}
+            </div>
+
+            <fieldset class="profile-fields">
+                <legend>{{ 'auth.register.profile_optional'|trans }}</legend>
+                {{ form_row(form.bodyMassKg, {row_attr: {class: 'field'}}) }}
+                {{ form_row(form.heightCm, {row_attr: {class: 'field'}}) }}
+                {{ form_row(form.profileGoal, {row_attr: {class: 'field'}}) }}
+            </fieldset>
+
+            <p class="registration-privacy"><a href="{{ path('app_privacy') }}">{{ 'privacy.registration'|trans }}</a></p>
+            <button type="submit" class="primary">{{ 'auth.register.submit'|trans }}</button>
+            {{ form_rest(form) }}
+        {{ form_end(form, {render_rest: false}) }}
+
+        <p class="auth-alt">{{ 'auth.register.have_account'|trans }} <a href="{{ path('app_login') }}">{{ 'auth.register.login_link'|trans }}</a></p>
+    </section>
+</main>
+{% endblock %}

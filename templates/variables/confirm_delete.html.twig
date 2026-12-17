@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'variable.delete_title'|trans }}{% endblock %}
+{% block body %}
+<main class="wrap tracker-page">
+    <h1>{{ 'variable.delete_title'|trans }}</h1>
+    <p>{{ 'variable.delete_prompt'|trans({'%name%': variable.name}) }}</p>
+    <form method="post" action="{{ path('app_variable_delete', {id: variable.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete-variable-' ~ variable.id) }}">
+        <button type="submit">{{ 'variable.delete'|trans }}</button>
+        <a href="{{ path('app_variables') }}">{{ 'variable.cancel'|trans }}</a>
+    </form>
+</main>
+{% endblock %}

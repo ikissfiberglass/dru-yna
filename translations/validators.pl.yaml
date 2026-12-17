@@ -1,0 +1,27 @@
+validation:
+    email:
+        blank: Podaj adres e-mail.
+        invalid: Podaj poprawny adres e-mail.
+        max: 'E-mail może mieć maksymalnie {{ limit }} znaków.'
+        unique: Konto z tym adresem e-mail już istnieje.
+    username:
+        unique: Ta nazwa użytkownika jest już zajęta.
+        blank: Podaj nazwę użytkownika.
+        min: 'Nazwa użytkownika musi mieć co najmniej {{ limit }} znaki.'
+        max: 'Nazwa użytkownika może mieć maksymalnie {{ limit }} znaków.'
+    password:
+        same: Nowe hasło musi różnić się od obecnego.
+        mismatch: Hasła muszą być takie same.
+        current_invalid: Obecne hasło jest nieprawidłowe.
+        blank: Podaj hasło.
+        min: 'Hasło musi mieć co najmniej {{ limit }} znaków.'
+    profile:
+        details_changed: Te dane zostały zmienione w innej karcie. Odśwież stronę i spróbuj ponownie.
+        reload: Odśwież stronę i spróbuj ponownie.
+        body_mass: Podaj dodatnią masę ciała, do 5 cyfr przed przecinkiem i 3 po przecinku.
+        height: Podaj dodatni wzrost, do 5 cyfr przed przecinkiem i 2 po przecinku.
+        goal_max: 'Cel profilu może mieć maksymalnie {{ limit }} znaków.'
+    photo:
+        blank: Wybierz zdjęcie.
+        size: Zdjęcie może mieć maksymalnie 2 MB.
+        invalid: Wybierz poprawny obraz JPG, PNG lub WebP o rozdzielczości do 12 megapikseli.

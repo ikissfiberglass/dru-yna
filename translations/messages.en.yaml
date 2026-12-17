@@ -1,0 +1,144 @@
+nav:
+    dashboard_navigation: Main navigation
+    dashboard:
+        panel: Dashboard
+        pomiary: Measurements
+        wykresy: Charts
+        cele: Goals
+        ustawienia: Settings
+    language: Language
+    logout: Log out
+theme:
+    toggle: Change theme
+    to_dark: Switch to dark theme
+    to_light: Switch to light theme
+auth:
+    field:
+        email: E-mail
+        username: Username
+        body_mass: Body weight (kg)
+        height: Height (cm)
+        profile_goal: Profile goal
+        password: Password
+        password_repeat: Repeat password
+    password:
+        show: Show
+        hide: Hide
+        show_aria: Show password
+        hide_aria: Hide password
+    login:
+        title: Log in
+        submit: Log in
+        no_account: Don't have an account?
+        register_link: Sign up
+    register:
+        title: Sign up
+        profile_optional: Profile details (optional)
+        submit: Create account
+        have_account: Already have an account?
+        login_link: Log in
+    flash:
+        account_created: Your account has been created. You can now log in.
+validation:
+    password:
+        mismatch: The passwords must match.
+profile:
+    title: Profile
+    save: Save changes
+    saved: Your profile details have been saved.
+    back: Back to dashboard
+    edit_in_goals: Change body weight and height in Goals
+    details: Profile details
+    security: Account security
+    current_password: Current password
+    photo:
+        title: Profile photo
+        file: Choose a photo
+        help: JPG, PNG or WebP · up to 2 MB
+        save: Save photo
+        saved: Your profile photo has been updated.
+    email:
+        title: Change e-mail address
+        current: 'Current e-mail:'
+        new: New e-mail address
+        save: Change e-mail
+        saved: Your e-mail address has changed. Use it the next time you sign in.
+    password:
+        title: Change password
+        new: New password
+        repeat: Repeat new password
+        help: At least 8 characters.
+        save: Change password
+        saved: Your password has been changed.
+dashboard:
+    category: Category
+    measurement_type: Measurement type
+    demo: Wykresix · Demo · Sample entries are temporary
+    body_mass:
+        session_expired: Refresh the dashboard and try again.
+        date_invalid: Enter a valid measurement date.
+    goals:
+        title: Your goals
+        profile: Personal goal
+        empty: Set a goal in Goals or in your profile.
+        edit: Edit
+        save: Save changes
+        saved: Your details and goal have been saved.
+        examples: Sample goals
+privacy:
+    title: Privacy and cookie policy
+    link: Privacy policy
+    registration: Read the privacy and cookie policy
+    intro: This page describes the data used in the Wykresix demo and how it stores preferences in your browser.
+    data:
+        title: Data and how it is used
+        account_label: Account
+        account: Your username, e-mail address and password hash support account creation and management. Your e-mail address is your sign-in identifier.
+        profile_label: Profile
+        profile: Body weight, height, your goal and a photo are optional. The values you provide fill in your profile. Account and profile data remain in this installation until its operator deletes them.
+        measurements_label: Dashboard measurements
+        measurements: The dashboard contains sample measurements. The latest body weight entered on the dashboard is saved to your profile with its date. Other entries are temporary and disappear when you refresh the page.
+    contact:
+        title: Data controller and your rights
+        demo: The data controller and a contact address for this installation need to be provided before public deployment.
+        rights: Under the conditions set out in the GDPR, you can access or correct your data, request erasure or restriction of processing, and lodge a complaint with the relevant supervisory authority. You can edit your username, e-mail address and profile details in your account settings.
+        gdpr: GDPR · data rights and processing information
+    cookies:
+        title: Cookies and browser storage
+        session_label: session cookie
+        session: The default session identifier keeps you signed in and supports form protections. It is stored for the browser session.
+        language_label: language cookie
+        language: Once you choose a language, a cookie remembers that choice for one year.
+        theme_label: local storage
+        theme: When you change the theme, your browser remembers the light or dark setting until you clear the site's data.
+        scope: The demo uses browser storage to support sessions and remember selected preferences.
+        controls: You can remove Wykresix site data or block cookies in your browser settings. Clearing site data removes saved preferences. Blocking the session cookie may prevent sign-in.
+
+variable.title: "Measurement variables"
+variable.new: "Add a variable"
+variable.edit: "Edit variable"
+variable.delete: "Delete"
+variable.empty: "You have no variables yet."
+variable.save: "Save"
+variable.name: "Name"
+variable.unit: "Unit (e.g. kg)"
+variable.kind: "Measurement type"
+variable.number: "Number"
+variable.duration: "Duration"
+variable.count: "Count"
+friend.title: "Friends"
+friend.username: "Username"
+friend.search: "Search"
+friend.results: "Search results"
+friend.invite: "Send invitation"
+friend.accept: "Accept"
+friend.no_results: "No matching users."
+friend.relationships: "Friends and invitations"
+friend.empty: "You have no friends or invitations yet."
+friend.status.pending: "Pending invitation"
+friend.status.accepted: "Friend"
+friend.status.declined: "Invitation declined"
+
+variable.delete_title: "Delete variable"
+variable.delete_prompt: "Are you sure you want to delete “%name%”?"
+variable.cancel: "Cancel"

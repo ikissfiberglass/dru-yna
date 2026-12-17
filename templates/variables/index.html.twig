@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'variable.title'|trans }}{% endblock %}
+{% block body %}
+<main class="wrap tracker-page">
+    <h1>{{ 'variable.title'|trans }}</h1>
+    <p><a href="{{ path('app_variable_new') }}">{{ 'variable.new'|trans }}</a></p>
+    <ul class="tracker-list">
+        {% for variable in variables %}
+            <li>
+                <span>{{ variable.name }} ({{ variable.unit.symbol }}) · {{ ('variable.' ~ variable.kind)|trans }}</span>
+                <a href="{{ path('app_variable_edit', {id: variable.id}) }}">{{ 'variable.edit'|trans }}</a>
+                <a href="{{ path('app_variable_confirm_delete', {id: variable.id}) }}">{{ 'variable.delete'|trans }}</a>
+            </li>
+        {% else %}
+            <li>{{ 'variable.empty'|trans }}</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}
