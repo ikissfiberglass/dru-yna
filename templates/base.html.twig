@@ -9,6 +9,12 @@
     {% block page_styles %}{% endblock %}
     <script defer src="/js/locale.js"></script>
     {% block head_scripts %}<script src="/js/auth.js"></script>{% endblock %}
+
+    <link rel="manifest" href="/manifest.json ">
+{#    <meta name="theme-color" content="#0d6efd">#}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#142420" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
 </head>
 <body>
 <header>
@@ -45,5 +51,13 @@
         <a href="{{ path('app_privacy', {_fragment: 'cookies'}) }}">{{ 'privacy.cookies.title'|trans }}</a>
     </div>
 </footer>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js');
+        });
+    }
+</script>
 </body>
 </html>
